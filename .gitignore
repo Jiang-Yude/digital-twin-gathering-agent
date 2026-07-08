@@ -1,0 +1,44 @@
+# macOS
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# iCloud
+**/.icloud
+*.icloud
+
+# 敏感設定
+.env
+.env.*
+*.session
+*.token
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account.json
+
+# 資料庫
+*.db
+*.sqlite
+*.sqlite3
+conversations.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 作業系統
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Claude Code 本地設定
+.claude/settings.local.json
