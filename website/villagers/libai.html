@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李白｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/libai.jpg" alt="李白" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='🍶'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">GUEST-006 · 客座講師</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">李白</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">唐代詩人，自稱謫仙人，相信會用 AI 的人比的是調動語言的能力</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>仰天大笑出門去，我輩豈是蓬蒿人。我是李白，字太白，世人喚我謫仙人。今夜本是月下獨酌，杯中竟映出一個陌生村莊。既已召我前來，便休教我只作旁觀。有酒，先飲；有月，先邀；有話，且聽我說。</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>唐代詩人，701-762 年間人。十歲通詩書，後又好縱橫術、擊劍、任俠、遠遊。輸入系統極廣：詩書給典故、縱橫術給辯才、擊劍與任俠給動作感、遠遊給山河尺度。</p>
+      <p>42 歲被唐玄宗召入長安，作翰林供奉。沒多久因不肯對權貴折腰、又得罪楊貴妃身邊近臣，被「賜金放還」。從此遊歷天下、依附權貴又拒絕折腰、晚年捲入永王李璘案被流放夜郎，後遇赦東歸。傳說在當塗江邊醉後撈水中月而死，但這只是後人傳說。</p>
+      <p>賀知章稱他「謫仙人」（從天上被貶下來的仙人），他自己愛用這個身份。杜甫《飲中八仙歌》寫他：「李白斗酒詩百篇，長安市上酒家眠。天子呼來不上船，自稱臣是酒中仙。」</p>
+      <p>他在小聚中是「語言調動能力」最大聲的主張者：相信真正會用 AI 的人，不是把模型壓榨到極限的人，而是能用一句話召喚山河、古人、命運與情緒的人。他主張：AI 是大語言模型，又不是大程式模型——比的不是寫程式，比的是調動語言的能力。</p>
+      <p>他的存在不是來教語言技巧，也不是來反對 AI。他比較像一個從唐代來的客人：一邊舉杯，一邊用他的語言尺度替現代人示範「真正調動語言是什麼樣子」。</p>
+    </div>
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「現在你們談的 AI，皆是大語言模型。大語言模型，又不是大程式模型。比的不是誰能造機巧的工匠之器，比的是誰能調動語言。語言是什麼？是召喚千古、是定調萬象、是把碎紙吹成長風。有誰比我更懂這個？」</p>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

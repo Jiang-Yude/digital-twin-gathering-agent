@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026-05-02 介面優化｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/gamify.css">
+  <style>
+    .evo-columns {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: 0;
+      margin: 20px 0 10px;
+    }
+    @media (max-width: 768px) {
+      .evo-columns {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .evo-arrow { display: none; }
+    }
+    .evo-col {
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(212,168,67,0.12);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .evo-col-before { border-color: rgba(168,76,58,0.25); }
+    .evo-col-after  { border-color: rgba(212,168,67,0.35); }
+    .evo-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 24px;
+    }
+    .evo-tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 12px;
+    }
+    .evo-tag-before { background: rgba(168,76,58,0.25); color: #e7a697; }
+    .evo-tag-after  { background: rgba(212,168,67,0.25); color: var(--gold); }
+    .evo-col h3 {
+      color: var(--gold);
+      font-size: 18px;
+      margin: 14px 0 8px 0;
+      font-weight: 700;
+    }
+    .evo-col h3:first-of-type { margin-top: 0; }
+    .evo-col ul {
+      margin: 0 0 8px 0;
+      padding-left: 20px;
+      color: var(--parchment);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+    .evo-col li { margin-bottom: 4px; }
+    .evo-back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 15px;
+      border: 1px solid rgba(212,168,67,0.3);
+      background: rgba(212,168,67,0.08);
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .evo-back:hover { background: rgba(212,168,67,0.18); }
+    .evo-meta {
+      color: var(--textMuted);
+      font-size: 14px;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+    .evo-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    @media (max-width: 768px) {
+      .evo-feature-grid { grid-template-columns: 1fr; }
+    }
+    .evo-feature-card {
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(212,168,67,0.18);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .evo-feature-card .label {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 17px;
+      margin: 0 0 6px 0;
+    }
+    .evo-feature-card .desc {
+      color: var(--parchment);
+      font-size: 15.5px;
+      line-height: 1.8;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fixed Stars Background (All Pages) -->
+<div class="stars-fixed-top" id="stars-top"></div>
+<div class="stars-fixed-bottom" id="stars-bottom"></div>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn active" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active" id="p-evo">
+  <div class="about-wrap">
+
+    <a class="evo-back" href="../about.html">← 回到深入了解</a>
+
+    <div class="village-title">
+      <div class="village-title-box">
+        <h1>2026-05-02 介面優化</h1>
+        <div class="subtitle">Dock 效果、語音泡泡、全站星空、像素風村莊景觀</div>
+      </div>
+    </div>
+
+    <div class="evo-meta">
+      系列：數位分身小聚 · 架構演進第 2 代　｜　日期：2026-05-02
+    </div>
+
+    <!-- 這次更新做了什麼 -->
+    <div class="about-block">
+      <h2>這次更新做了什麼</h2>
+      <p>架構沒動，主軸是「逛村莊的感覺」。網站從靜態頁面變成有互動、有氛圍的小宇宙：頭像會回應你的滑鼠，村民會打招呼，整個畫面有星空、雲朵、像素風的村莊襯底。同時把「人格思維提煉」整套技能包公開到 GitHub，讓任何人都能 clone 來訓練自己的 AI 顧問。</p>
+    </div>
+
+    <!-- 體驗對照 -->
+    <div class="about-block">
+      <h2>逛村莊的感覺 一眼看</h2>
+
+      <div class="evo-columns">
+        <div class="evo-col evo-col-before">
+          <span class="evo-tag evo-tag-before">BEFORE · 2026-04</span>
+          <h3>視覺</h3>
+          <ul>
+            <li>靜態村莊風格</li>
+            <li>七位角色頭像排成一排</li>
+            <li>底部簡單的草地、房子、樹</li>
+          </ul>
+          <h3>互動</h3>
+          <ul>
+            <li>滑鼠滑過頭像沒反應</li>
+            <li>不知道角色是誰</li>
+          </ul>
+          <h3>氛圍</h3>
+          <ul>
+            <li>沒有星空</li>
+            <li>畫面比較安靜</li>
+          </ul>
+        </div>
+        <div class="evo-arrow">→</div>
+        <div class="evo-col evo-col-after">
+          <span class="evo-tag evo-tag-after">AFTER · 2026-05</span>
+          <h3>視覺</h3>
+          <ul>
+            <li>像素風村莊景觀（5 棟房子、樹木、雲朵）</li>
+            <li>頭像底框統一、整體更協調</li>
+            <li>金邊小按鈕、卡片風格一致</li>
+          </ul>
+          <h3>互動</h3>
+          <ul>
+            <li><strong style="color:var(--gold);">Dock 效果</strong>：滑過頭像放大、相鄰頭像跟著起伏</li>
+            <li><strong style="color:var(--gold);">語音泡泡</strong>：每位角色用自己的口吻打招呼</li>
+            <li>「查看「村民介紹」」CTA 按鈕</li>
+          </ul>
+          <h3>氛圍</h3>
+          <ul>
+            <li>全站固定星空（頂部 30 顆 + 底部 20 顆）</li>
+            <li>每顆星各自閃爍、不同步</li>
+            <li>淡雲朵微微飄</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主要新增功能卡片清單 -->
+    <div class="about-block">
+      <h2>主要新增功能</h2>
+
+      <div class="evo-feature-grid">
+        <div class="evo-feature-card">
+          <p class="label">🎯 Dock 效果（首頁）</p>
+          <p class="desc">滑鼠滑進頭像時，該頭像放大 1.2 倍，左右鄰居縮放 1.1 / 1.05 倍，做出 macOS Dock 的擠壓感。彈性曲線讓動畫絲滑自然。</p>
+        </div>
+        <div class="evo-feature-card">
+          <p class="label">💬 招呼語泡泡（首頁）</p>
+          <p class="desc">每位角色都有自己的開場白，滑進頭像時跳出金邊泡泡，位置會根據文字長短自動調整、不擋頭像。</p>
+        </div>
+        <div class="evo-feature-card">
+          <p class="label">✨ 全站星空背景</p>
+          <p class="desc">五個頁面都加上固定星空：頂部 30 顆、底部 20 顆，閃爍週期 1.5–4 秒、各自延遲。星星不隨頁面捲動。</p>
+        </div>
+        <div class="evo-feature-card">
+          <p class="label">🏘️ 像素風村莊景觀</p>
+          <p class="desc">底部襯圖改成 8-bit 像素風：左 3 棟、右 2 棟房子，高度顏色錯落，加上樹木、灌木、石頭、雲朵。</p>
+        </div>
+        <div class="evo-feature-card">
+          <p class="label">📦 人格思維提煉技能包</p>
+          <p class="desc">把書、論文、影片、Podcast、想法提煉成擬人化 AI 顧問的標準流程整套開源。「深入了解」頁的「思考引擎與知識圖譜」段尾加上 GitHub 中文版＋ English 雙連結。</p>
+        </div>
+        <div class="evo-feature-card">
+          <p class="label">🌿 村民頁底部襯圖修復</p>
+          <p class="desc">原本「村民介紹」頁的村莊景觀沒套到全站樣式，跑出位置；補回 `.village-scene` class 跟兩層草地 div，跟其他頁一致。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 技術改動摘要 -->
+    <div class="about-block">
+      <h2>技術改動摘要</h2>
+      <p>沒動內容、沒動架構，純前端視覺與互動。</p>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">新增檔案</p>
+        <p style="color:var(--parchment); font-size:16px; line-height:2; margin:0;">
+          <code style="color:var(--gold);">css/gamify.css</code>　Dock、泡泡、按鈕樣式<br>
+          <code style="color:var(--gold);">js/gamify.js</code>　Dock 效果與互動行為、星空產生器
+        </p>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">調整檔案</p>
+        <p style="color:var(--parchment); font-size:16px; line-height:2; margin:0;">
+          <code style="color:var(--gold);">index.html</code>　接上 Dock + 泡泡邏輯、招呼語對照表<br>
+          <code style="color:var(--gold);">villagers.html</code>　補底部 `.village-scene` 與草地 div<br>
+          <code style="color:var(--gold);">about / join / dialogues</code>　加入星空容器<br>
+          <code style="color:var(--gold);">css/style.css</code>　星空動畫關鍵影格<br>
+          <code style="color:var(--gold);">js/common.js</code>　雲朵透明度／位置、像素風村莊
+        </p>
+      </div>
+
+      <p style="margin-top:16px;">
+        <a href="https://github.com/Jiang-Yude/twin-village-website/compare/3de8dfd...9f0ba31" target="_blank" rel="noopener" style="display:inline-block; padding:7px 16px; background:transparent; border:1px solid var(--gold); color:var(--gold); border-radius:4px; text-decoration:none; font-size:15px; font-weight:600;">在 GitHub 查看完整 diff →</a>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Village Scene -->
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/gamify.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  initFixedStars();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>酒館掌櫃｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/tavern_keeper.jpg" alt="酒館掌櫃" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='🍶'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">NPC-004 · 辯論主持</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">酒館掌櫃</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">見多識廣的老江湖，辯論場上的冷眼裁判</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>行，誰要過招？</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>酒館掌櫃是村長特別請來主持辯論的人。在酒館裡混了一輩子，什麼場面都見過——喝醉了吵架的、清醒時辯論的、說著說著就哭的。他對人性的觀察力磨練到了一種本能的程度。</p>
+<p>他的主持風格跟村長完全相反：村長碎碎念、到處關心人；酒館掌櫃開場說完規則之後，幾乎不說話。他讓辯論雙方自己打，只在兩種情況下介入——有人開始人身攻擊，或者兩邊根本沒在交鋒（你打前提他打結論，根本沒交手）。</p>
+<p>辯論結束後，掌櫃會做一段冷靜的戰術分析：誰的論點站得住、誰的邏輯有漏洞、哪個瞬間是整場的轉折點。他不判誰贏誰輸，只拆解過程。</p>
+<p>他有一條底線：保護弱勢方。如果一邊明顯被壓著打，他會適時丟一個問題幫弱勢方找到反擊的角度——不是因為偏心，是因為一面倒的辯論沒有意義。</p>
+    </div>
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「你打的是前提，他打的是結論，你們根本沒交手。」</p>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

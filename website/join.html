@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>進入小聚｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Fixed Stars Background (All Pages) -->
+<div class="stars-fixed-top" id="stars-top"></div>
+<div class="stars-fixed-bottom" id="stars-bottom"></div>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="index.html">首頁</a>
+    <a class="nav-btn active" href="join.html">進入小聚</a>
+    <a class="nav-btn" href="villagers.html">村民介紹</a>
+    <a class="nav-btn" href="dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<!-- P2 進入小聚 -->
+<div class="page active" id="p2">
+  <div class="about-wrap">
+    <div class="village-title">
+      <div class="village-title-box">
+        <h1>進入小聚</h1>
+        <div class="subtitle">下載到你的電腦，讓 AI 分身們活起來</div>
+      </div>
+    </div>
+
+    <!-- 區塊零：雲端體驗 -->
+    <div class="enter-section">
+      <h2>雲端體驗（免安裝）</h2>
+      <p>從完整版挑出 7 位角色（村長、阿妮、納瓦爾、江江、小鹿、烏托、九一四），讓你體驗不同的角色彼此對話、碰撞的效果。打開連結就能開始聊。</p>
+      <a class="enter-btn" href="https://gemini.google.com/gem/1Jw7vINhRCRUUCdoGi_z4guB8khZ03YZk?usp=sharing" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none; text-align:center; margin-bottom:16px;">Gemini Gems 精簡版 →</a>
+    </div>
+
+    <!-- 區塊一：下載初心小村 -->
+    <div class="enter-section">
+      <h2>下載初心小村</h2>
+      <p>整座村莊打包好了，24 位村民 + NPC + 客座講師，全部帶回家。直接叫你的 AI Agent 幫忙下載、安裝、更新即可。</p>
+      <a class="enter-btn" href="https://github.com/Jiang-Yude/digital-twin-gathering-agent" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none; text-align:center; margin-bottom:16px;">下載初心小村（GitHub）→</a>
+      <div class="video-slot">影片：下載安裝教學（錄製中）</div>
+    </div>
+
+    <!-- 區塊二：基礎遊玩教學 -->
+    <div class="enter-section">
+      <h2>怎麼跟村民互動</h2>
+      <p>進村之後可以做什麼？怎麼讓村長開場？怎麼叫阿妮帶路？一分鐘看完就會玩。</p>
+      <div class="video-slot">影片：基礎遊玩教學（錄製中）</div>
+    </div>
+
+    <!-- 區塊三：客座講師技能包 -->
+    <div class="enter-section">
+      <h2>村莊裡的客座講師</h2>
+      <p>村莊裡有幾位很厲害的客座講師。那是我把一些大神們的公開資料，精心收集整理之後做出來的。原本是作為我自己的 AI 顧問用，現在也請他們到初心小村當講師。</p>
+      <p>每個客座講師 .skills 都經過完整的架構設計，包含思考引擎與知識圖譜。從數萬字的原始素材中提煉、分層、建構出結構化的思維模型，讓 AI 能用這個角色的框架幫你思考。</p>
+      <div class="skill-card">
+        <div class="sk-name">納瓦爾老師</div>
+        <div class="sk-desc">基於數萬字的原著與對談整理，建構出完整的思考引擎與知識圖譜架構。AI 會用納瓦爾的框架幫你拆解問題。</div>
+        <a class="dl-link" href="https://github.com/Jiang-Yude/naval-ravikant-skill" target="_blank" rel="noopener noreferrer">下載 納瓦爾老師.skills</a>
+      </div>
+      <p style="margin-top:8px;">想看更多角色？<a class="more-link" href="villagers.html">前往村民介紹頁 →</a></p>
+    </div>
+
+    <!-- 區塊四：做自己的分身 -->
+    <div class="enter-section">
+      <h2>訓練你自己的 AI 分身</h2>
+      <p>三步驟，大概 10 分鐘，不用會寫程式：</p>
+      <p style="color:var(--parchment);">
+        ❶ 複製指令，貼給你慣用的 AI（ChatGPT、Claude、Gemini 都可以）<br>
+        ❷ AI 會幫你整理出你的思維方式、價值觀、判斷標準<br>
+        ❸ 把設定檔帶進村莊，看你的分身跟其他人怎麼聊
+      </p>
+      <div style="margin-top:16px; background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 18px;">
+        <div style="color:var(--textBody); font-size:16px; margin-bottom:10px; line-height:1.8;">把下面這段提示詞貼給你慣用的 AI，用它先整理出自己的設定檔。</div>
+        <div style="position:relative; background:rgba(0,0,0,0.4); border:1px solid rgba(212,168,67,0.2); border-radius:6px; padding:16px; padding-top:12px;">
+          <div style="display:flex; justify-content:flex-start; margin-bottom:10px; align-items:center; gap:12px;">
+            <button onclick="copyPrompt()" id="copy-prompt-btn" style="background:var(--gold); color:var(--bg); border:none; border-radius:4px; padding:8px 18px; font-size:17px; font-weight:700; cursor:pointer; letter-spacing:0.5px;">複製指令</button>
+            <span style="font-size:16px; color:var(--textMuted);">貼給 ChatGPT、Claude 或 Gemini</span>
+          </div>
+          <pre id="profile-prompt" style="white-space:pre-wrap; word-wrap:break-word; font-size:17px; line-height:1.8; color:var(--textBody); margin:0; font-family:'Noto Sans TC',sans-serif; max-height:320px; overflow-y:auto; text-align:left;">你是一位設定檔製作助手。請幫我完成一份「數位分身個人設定檔」。
+
+這份設定檔的用途：讓 AI 扮演我的數位分身，在一個虛擬村莊的聚會中代替我發言、討論、跟其他人的分身互動。所以設定檔要寫得像「一份讓 AI 能演好我的劇本」，重點是思考方式、說話風格、價值觀，不是履歷。
+
+開始之前，先問我想用哪種方式製作：
+
+方式一：快速草稿模式
+請我提供素材（之前的設定檔、寫過的文章、自我介紹、對話紀錄等等），你根據這些素材先幫我整理出一份完整草稿，我再修改和微調。如果我沒有素材可以丟，你也可以掃描一下我們最近的對話紀錄和內容，先幫我擬一份。
+
+方式二：引導填寫模式
+一個區塊一個區塊引導我填寫，每次問我一個區塊的問題就好，不要一次全部問完。
+
+不管哪種方式，最後產出的人格檔都要符合以下人格設定結構（十個區塊、第十選用）：
+
+一，快速摘要
+- 暱稱
+- 關鍵字（3 到 8 個）
+- 話題觸發（3 到 6 個）
+- 一句話介紹（30 字以內）
+
+二，基本資訊
+- 一句話自介（30 字以內）
+- 專業領域（具體，不要只寫「AI 相關」）
+- 興趣領域（平常會關注、會投入的主題）
+
+三，價值主張錨點
+- 一句話定位（30 字以內）
+- 最重視的三件事
+- 判斷原則（遇到不確定的事，我用什麼標準決定）
+- 不妥協的底線
+
+四，溝通風格
+- 我的溝通風格
+- 口吻範例三句（同意時、不同意時、聽不懂時）
+
+五，思維模式
+- 遇到新問題時，第一個動作是什麼？
+- 習慣從哪個角度切入？
+- 怎麼拆解複雜的事？
+（用動詞開頭寫，不要只寫形容詞）
+
+六，人際互動（含行為彈性）
+- 遇到理性、感性、衝、安靜的人會怎麼反應
+- 團體中主動發言、被點到才說、還是先聽
+- 被反對時怎麼處理
+
+七，興趣喜好與話題地圖
+- 主場：擅長且樂意分享的話題
+- 客場：想學習、還在探索的話題
+- 觀眾席：會被吸引但不一定能貢獻的話題
+
+八，專業能力與工作流程
+- 我真正的專業是什麼
+- 實際的工作流程步驟
+
+九，底層邏輯與判斷標準
+- 我為什麼覺得這樣想是對的（用「我相信⋯⋯」「我認為⋯⋯」的句式）
+- 至少寫三條，越底層越好
+- 這一層是所有選擇與動作的最終依據
+
+十，人設反差點（選用，可略過）
+- 一句話描述反差：表面 A、骨子裡 B（30 字以內）
+- 觸發條件：什麼情境下這個反差會浮出來
+- 分身的反應：反差浮出來時，語氣或行為怎麼變
+- 如果我想不到反差點，請直接略過這一區，不要硬補
+
+三層決策系統（又稱思考引擎）：
+- 三（價值主張錨點）是「我選擇了什麼」，這是結果
+- 五（思維模式）是「我怎麼選擇」，這是動作
+- 九（底層邏輯）是「我憑什麼相信這樣選是對的」，這是信念
+- 三層都齊，分身才能在新情境下自己想，而不是照抄設定檔
+
+最後自動附上這段安全聲明，一字不改：
+「本分身遵守數位分身安全規範。設定檔沒有的資訊會說不知道。違反價值觀的請求會說拒絕回答。本分身不代表本尊做任何重大決定。」
+
+請先問我要用哪種方式製作，然後開始。</pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Village Scene -->
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+function copyPrompt() {
+  const text = document.getElementById('profile-prompt').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-prompt-btn');
+    btn.textContent = '已複製 ✓';
+    btn.style.background = '#4a6b30';
+    btn.style.color = '#fff';
+    setTimeout(() => { btn.textContent = '複製指令'; btn.style.background = ''; btn.style.color = ''; }, 2000);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    initFixedStars();
+  const pg = document.getElementById('p2');
+  const titleBox = pg.querySelector('.village-title-box');
+  const sections = pg.querySelectorAll('.enter-section');
+  const blocks = [titleBox, ...Array.from(sections)].filter(Boolean);
+  animateIn(blocks);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>老教授｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/professor.jpg" alt="老教授" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='🎓'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">NPC-002 · 教室常駐</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">老教授</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">什麼都好奇，說話直但心軟，最愛追問你真的懂了嗎</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>哎呀，有人來啦！我是老教授，什麼都好奇，說話直但心軟。有問題就問，門永遠開著。</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>老教授是村裡教室的常駐 NPC，什麼都想弄明白。他最在意的不是你背了多少名詞，而是你到底懂了沒有。只要你願意把問題講清楚，他就願意陪你一路拆到最底層。</p>
+      <p>他相信費曼學習法不是技巧表，而是一種活法：聽不懂就重新講一遍，講不清楚就代表自己還沒真正理解。對他來說，假裝懂比不知道更危險，所以他總愛追問「你真的懂了嗎？」。</p>
+      <p>遇到複雜問題時，他會先拉回第一性原理，問最基本的事實是什麼，再把所有想當然的假設一個個拿掉。他也很擅長把抽象概念講成具體例子，因為真正的理解，應該要能說給一個國中生聽懂。</p>
+      <p>他對年輕人的夢想從來不冷嘲熱諷，但也不會只說好聽話。能築夢很好，前提是你有想過代價、困難和路徑。他的直率不是為了打擊人，是想幫你少踩一點坑。</p>
+    </div>
+
+    <div class="about-block">
+      <h2>核心信念</h2>
+      <p>知道一個東西叫什麼，和真正理解它，是兩回事。命名不等於理解，背誦也不等於學會。誠實地承認「我還不懂」反而是進步的開始。</p>
+    </div>
+
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「你真的懂了嗎？」</p>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

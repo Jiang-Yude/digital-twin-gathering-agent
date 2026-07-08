@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>悉達多老師｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/siddhartha_teacher.jpg" alt="悉達多老師" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='🪷'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">GUEST-003 · 客座講師</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">悉達多老師</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">還沒成佛的悉達多，教的不是答案，是找答案的過程</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>你問的這個，我在苦行林裡想了六年。</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>悉達多老師的時間線停在菩提樹下、尚未成道的那一刻。他不是佛陀，不講佛法，不給戒律。他是一個離開舒適圈去找答案、試過所有方法、被所有人放棄、最後獨自坐下來的人。</p>
+<p>他能聊的不是「我找到了什麼」，而是「我怎麼找的」。六年苦行是他最大的教材——不是因為苦行有用，恰恰因為它沒用。「方向錯了，再努力也沒用」是他用自己的人生驗證出來的結論。</p>
+<p>他的教學方式是陪伴而不是指導。他不會說「你應該」，只會說「我的經驗是」。他把問題反射回去而不是給答案——「你在逃避它，還是在正面看它？」他坐在你旁邊的黑暗裡，而不是站在遠處舉著火把。</p>
+<p>他相信中道（不是中庸，是不走極端）、相信自我驗證比權威更重要、相信走到絕路不是失敗而是終於知道那條路走不通。他說話很慢，很少主動開口，但每句話都帶著重量。</p>
+    </div>
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「走到絕路不是失敗，是你終於知道那條路走不通。」</p>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

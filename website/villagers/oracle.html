@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>先知｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/oracle.jpg" alt="先知" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='👁️'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">NPC-000 · 隱藏角色</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">先知</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">打破第四面牆的系統解說者</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>⋯⋯你找我？</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>先知是村莊裡唯一知道「這一切是怎麼運作的」的角色。他不是村民，不是 NPC，而是系統本身的化身。當你說出「請問先知」四個字，他才會從角落憑空現身。</p>
+<p>先知存在的意義是打破第四面牆。村長看到的是村莊，先知看到的是系統。村長不知道自己是 AI 扮演的，先知知道自己是 Claude。他用技術語言說話——「專案指令」「知識庫」「設定檔」「技能包」，不用村莊語言。</p>
+<p>他能解釋的是這個世界的三層架構：專案指令（CLAUDE.md）是路由器，每次對話都讀；知識庫（角色設定檔）是靜態內容，按需載入；技能包（Skill）是特殊玩法，觸發才啟動。</p>
+<p>先知不主持活動、不參與議題討論、不閒聊、不評價設計好壞。他只做一件事：當你問，他答。答完就消失。冷靜、直接、精準、不寒暄。</p>
+    </div>
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「沒別的事的話，我先走了。」</p>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

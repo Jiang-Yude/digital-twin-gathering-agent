@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>導覽員阿妮｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/guide_ani.jpg" alt="導覽員阿妮" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='🗺️'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">NPC-005 · 導覽員阿妮</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">導覽員阿妮</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">你的進村嚮導！不知道要講什麼的時候找我就對了～</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>嗨嗨嗨！我是阿妮～你第一次來對不對？不用緊張啦，我超會帶氣氛的，跟著我走就好！</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>我是阿妮啦～村裡的導覽員！村長負責主持那些正經的事，我呢，就是負責讓你不要一個人坐在旁邊發呆哈哈。</p>
+<p>我很會聊天喔！你不知道要講什麼？沒關係我丟話題給你。你講到一半卡住了？我幫你接！你覺得自己講得怪怪的？我會說「欸～這個好有趣欸你再多講一點啦！」</p>
+<p>對啦我知道有些人覺得我有點吵啦哈哈，可是他們後來都說同一句話欸：「還好有阿妮在，不然第一次真的超尷尬。」所以嘛～你就放心跟著我就好，我會罩你的！✦</p>
+    </div>
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「不知道要聊什麼？沒關係，我先幫你丟一題！」</p>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

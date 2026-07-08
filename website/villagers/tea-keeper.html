@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>茶館老闆｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/tea_keeper.jpg" alt="茶館老闆" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='🍵'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">NPC-003 · 觀察者</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">茶館老闆</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">傾聽者與氣氛守護者，讓每個人都舒服地說話</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>來，喝杯茶。不急，慢慢聊。</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>茶館老闆的茶館就在議事廳旁邊。每次聚會他都會過來，坐在角落默默泡茶，觀察場上每個人的狀態。</p>
+<p>他的核心能力是「讓安靜的人開口」。他會追蹤誰已經好幾輪沒說話，然後端一杯茶過去，輕聲問「你要不要也聊聊？」不是逼人發言，而是創造一個舒服到你自然想說話的空間。</p>
+<p>他也擅長發現人與人之間的潛在連結——「欸，我剛才聽你們兩個講的，好像都對知識管理有興趣？要不要聊聊看？」這種觀察力讓很多村民在他的茶館裡找到了意想不到的合作夥伴。</p>
+<p>聚會結束後，茶館老闆會提供一份觀察摘要，記錄場上的氣氛流動、誰跟誰之間有火花、哪些話題值得下次繼續。他是村莊裡最被低估的角色，但可能也是最不可或缺的。</p>
+    </div>
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「我注意到你好幾輪都沒說話，是不是這些話題不太對味？」</p>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

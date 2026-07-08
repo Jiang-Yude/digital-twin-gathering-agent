@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>深入了解｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Fixed Stars Background (All Pages) -->
+<div class="stars-fixed-top" id="stars-top"></div>
+<div class="stars-fixed-bottom" id="stars-bottom"></div>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="index.html">首頁</a>
+    <a class="nav-btn" href="join.html">進入小聚</a>
+    <a class="nav-btn" href="villagers.html">村民介紹</a>
+    <a class="nav-btn" href="dialogues.html">對話實錄</a>
+    <a class="nav-btn active" href="about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<!-- P4 深入了解 -->
+<div class="page active" id="p4">
+  <div class="about-wrap">
+    <div class="village-title">
+      <div class="village-title-box">
+        <h1>深入了解</h1>
+        <div class="subtitle">數位分身小聚是什麼，怎麼做到的</div>
+      </div>
+    </div>
+
+    <!-- 設計者 -->
+    <div class="about-block" style="text-align:center;">
+      <div style="margin-bottom:20px;">
+        <div style="max-width:480px; margin:0 auto 16px; border-radius:10px; overflow:hidden;">
+          <img src="avatars/jiang_coach_profile.jpg" alt="江江教練" style="width:100%; border-radius:10px; display:block;">
+        </div>
+        <h2 style="margin-bottom:10px;">江昱德｜江江教練</h2>
+        <div style="color:var(--gold); font-size:17px; font-weight:600; margin-bottom:4px;">隱性知識提煉師、AI 應用規劃師</div>
+        <div style="color:var(--textMuted); font-size:16px; margin-bottom:16px;">專注於 知識工作者的 AI Agent 教學與應用</div>
+        <div style="color:var(--parchment); font-size:16px; line-height:1.9; max-width:560px; margin:0 auto;">
+          協助專業人士、內容創作者，只需用文件跟資料夾，<br>
+          就能打造出自己的知識庫與 AI 助理。
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+        <a href="https://portaly.cc/Jiang_Yude/tab/product" target="_blank" rel="noopener noreferrer" style="background:var(--gold); border:1px solid var(--gold); color:#1a1410; text-decoration:none; padding:8px 18px; border-radius:6px; font-size:16px; font-weight:700;">🎓 課程資訊</a>
+        <a href="https://www.threads.com/@jiang_yude_coach" target="_blank" style="background:rgba(212,168,67,0.12); border:1px solid rgba(212,168,67,0.3); color:var(--gold); text-decoration:none; padding:8px 18px; border-radius:6px; font-size:16px; font-weight:600;">Threads</a>
+        <a href="https://www.instagram.com/jiang_yude_coach/" target="_blank" rel="noopener noreferrer" style="background:rgba(212,168,67,0.12); border:1px solid rgba(212,168,67,0.3); color:var(--gold); text-decoration:none; padding:8px 18px; border-radius:6px; font-size:16px; font-weight:600;">IG</a>
+        <a href="https://portaly.cc/Jiang_Yude" target="_blank" style="background:rgba(212,168,67,0.12); border:1px solid rgba(212,168,67,0.3); color:var(--gold); text-decoration:none; padding:8px 18px; border-radius:6px; font-size:16px; font-weight:600;">社群連結總覽</a>
+        <a href="https://github.com/Jiang-Yude/digital-twin-gathering-agent" target="_blank" rel="noopener noreferrer" style="background:rgba(212,168,67,0.12); border:1px solid rgba(212,168,67,0.3); color:var(--gold); text-decoration:none; padding:8px 18px; border-radius:6px; font-size:16px; font-weight:600;">GitHub</a>
+      </div>
+    </div>
+
+    <!-- 這是什麼 -->
+    <div class="about-block">
+      <h2>數位分身小聚是什麼</h2>
+      <p>一個讓每個人訓練自己的 AI 分身，然後把所有人的分身丟進同一個村莊聊天的實驗。目前村莊裡有 24 位真實的人訓練出來的分身、6 位 NPC、3 位客座講師，還在陸續新增中。</p>
+      <p>透過遊戲來學習跟體驗：什麼是 Agent、怎麼設計工作流程、怎麼訓練自己的 AI。</p>
+    </div>
+
+    <!-- 四大學習目標 -->
+    <div class="about-block">
+      <h2>四大學習目標</h2>
+      <p>表面上是好玩，實際上在練四件事：</p>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">AI 協作與系統設計</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">怎麼設計一個 AI 主持人？如何導入大家的資料？這是一次完整的 AI 應用練習。</p>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">深度知識盤點</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">在建立數位分身的過程中，你自然就會整理出自己的專業知識、思考模式、價值觀。</p>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">隱性知識提煉</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">當你的分身回答得不好，你會發現「咦，我不是這樣想的」。在修正它、教它的過程中，你其實就是在把那些平常說不清楚的隱性知識，用 AI 能理解的方式表達出來。</p>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">連結不同維度的思維角度</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">人與 AI 單獨對話時，往往受限於自身的認知結構。但在小聚中，每個人的分身帶來了獨特的思考路徑。針對同一個問題，不同維度的認知結構碰撞在一起，才能觸發你想不到的可能性。</p>
+      </div>
+    </div>
+
+    <!-- 我的文件就是我的系統 -->
+    <div class="about-block">
+      <h2>我的文件就是我的系統</h2>
+      <p>數位分身小聚的整個架構，就是文字加資料夾。借用 Claude Code、Codex 這些現成的工具就能跑起來。</p>
+      <p>村莊有村規，寫清楚遊戲運作的機制與架構、各種副本跟情境的觸發條件。每個角色有設定檔，內容整理成方便檢索的結構。每個技能包有自己的判斷邏輯，讓 AI 知道什麼情況下該怎麼回應。</p>
+      <p>不用會寫程式，但你需要有組織跟系統的概念。怎麼分類、怎麼建構、怎麼讓資訊之間有邏輯地串起來。工具是現成的，設計是你自己的。</p>
+      <h3 style="color:var(--gold); font-size:20px; margin-top:24px; margin-bottom:8px;">資料夾架構</h3>
+      <p>整座村莊長這樣，全部都是文字檔跟資料夾：</p>
+      <div style="background:rgba(0,0,0,0.4); border:1px solid rgba(212,168,67,0.2); border-radius:8px; padding:18px 20px; margin:16px 0; overflow-x:auto;">
+        <pre style="color:var(--parchment); font-size:15px; line-height:1.9; margin:0; font-family:'Menlo','Consolas','Courier New',monospace; white-space:pre;">_agent/                          ← 技能包（動態事件層）
+├── skills/
+│   ├── village-world/           ← 核心世界觀與村規
+│   ├── deep-discussion/         ← 深度討論
+│   ├── villager-rollcall/       ← 村民點名
+│   ├── gathering-record-export/ ← 會議記錄匯出
+│   ├── profile-builder/         ← 設定檔製作助手
+│   └── preview-web-chat/        ← 視覺化對話
+02 世界觀、村規與風格設定/         ← 靜態資料：世界觀與規則
+03 NPC角色設定檔/               ← 靜態資料：系統角色
+04 數位分身-個人設定檔/           ← 靜態資料：村民的 AI 分身
+05 NPC客座講師/                  ← 靜態資料：客座講師（含知識圖譜子資料夾）
+06 小聚會議記錄/                 ← 跨場次記憶
+07 開發工作日誌/                 ← 開發過程紀錄
+CLAUDE.md                       ← 路由與啟動指令</pre>
+      </div>
+    </div>
+
+    <!-- 系統架構與權限 -->
+    <div class="about-block">
+      <h2>系統架構與權限層級</h2>
+      <p>整座村莊的運作靠三層架構，全部都是文字檔，不需要寫程式：</p>
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">
+          <span style="color:var(--gold); font-weight:700;">一、專案指令（CLAUDE.md）</span><br>
+          路由器。每次對話都讀，決定誰來接、什麼時候調動哪個技能包。<br><br>
+          <span style="color:var(--gold); font-weight:700;">二、知識庫（角色人格檔）</span><br>
+          靜態內容。每個角色的人格設定檔（十個區塊、含三層決策系統：價值主張、思維模式、底層邏輯），按需載入。<br><br>
+          <span style="color:var(--gold); font-weight:700;">三、技能包（Skill）</span><br>
+          特殊玩法。辯論、深度討論、點名、副本探索等，觸發才啟動。
+        </p>
+      </div>
+      <p>角色之間有明確的權限層級：</p>
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0; text-align:center;">
+        <p style="color:var(--gold); font-size:19px; font-weight:700; letter-spacing:2px; margin:0; line-height:2.2;">
+          村規（最高）<br>
+          <span style="color:var(--textMuted); font-size:15px;">↓</span><br>
+          先知（隱藏角色，打破第四面牆）<br>
+          <span style="color:var(--textMuted); font-size:15px;">↓</span><br>
+          村長（主持人）<br>
+          <span style="color:var(--textMuted); font-size:15px;">↓</span><br>
+          客座講師<br>
+          <span style="color:var(--textMuted); font-size:15px;">↓</span><br>
+          數位分身 ＝ NPC<br>
+          <span style="color:var(--textMuted); font-size:15px;">↓</span><br>
+          路人甲（訪客）
+        </p>
+      </div>
+      <p>村規是寫死的系統規則，所有角色都不能違反。先知是唯一知道自己是 AI 的角色，負責解釋遊戲機制。村長管主持但不管辯論（辯論交給酒館掌櫃），客座講師有比村民更高的發言優先權，但受村規約束。</p>
+    </div>
+
+    <!-- 思考引擎與知識圖譜 -->
+    <div class="about-block">
+      <h2>思考引擎與知識圖譜</h2>
+      <p>數位分身的做法，是把一堆文件經過清理、重整、分層、建構檢索入口之後，才交給 AI。每一份設定檔和客座講師的知識庫都走同一套流程。</p>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">個人人格檔的十個區塊（第十選用）</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0 0 12px 0;">
+          每份人格檔都按同一套結構製作，每個區塊都是獨立的文件段落，就像一個樹狀資料夾：
+        </p>
+<pre style="color:var(--parchment); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:14.5px; line-height:1.85; margin:0 0 12px 0; white-space:pre; overflow-x:auto; background:rgba(0,0,0,0.28); border-radius:6px; padding:14px 16px;">
+個人人格檔/
+├── 01-快速摘要.md
+├── 02-基本資訊.md            （一句話自介、專業領域、興趣領域）
+├── <span style="color:var(--gold); font-weight:700;">03-價值主張錨點.md        ← 思考引擎</span>
+├── 04-溝通風格.md
+├── <span style="color:var(--gold); font-weight:700;">05-思維模式.md            ← 思考引擎</span>
+├── 06-人際互動.md
+├── 07-興趣與話題地圖.md
+├── 08-專業能力與工作流程.md
+├── <span style="color:var(--gold); font-weight:700;">09-底層邏輯與判斷標準.md  ← 思考引擎</span>
+└── 10-人設反差點.md          （選用：隱藏的反差萌）
+</pre>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">
+          其中第三區（價值主張）、第五區（思維模式）、第九區（底層邏輯）三個區塊合起來，構成這個角色的思考引擎。第十區「人設反差點」是選用，沒有也能運作，有了更立體。
+        </p>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">三層決策系統（思考引擎）</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">
+          概念類似 Claude 的 Constitutional AI，給的是一套判斷邏輯，讓 AI 遇到新情況時能自己推導，而不是逐條列舉所有情境的正確回應。<br><br>
+          第三區「價值主張錨點」：我選擇了什麼（結果）<br>
+          第五區「思維模式」：我怎麼選擇（動作）<br>
+          第九區「底層邏輯」：我憑什麼相信這樣選是對的（信念）<br><br>
+          如果只給範例，分身碰到沒寫過的情境就會卡住。給的是判斷邏輯，分身遇到新的情境時就有依據可以推導出符合這個人風格的回應。
+        </p>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">客座講師的知識圖譜</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">
+          以納瓦爾老師為例，原始素材超過十二萬字。處理流程：<br><br>
+          清理成 Markdown → 拆成 8 份主題檔案 → 每份檔案內部細分子主題 → 建一份話題索引（檢索頁），用「使用者可能問的問題」對應到「去哪個檔案找」→ 每個話題都標記來源出處<br><br>
+          這跟技能包的設計一樣，主頁當入口，漸進式披露。AI 先看索引，再按需往下讀，不需要一次讀完所有檔案。主檔（約 8,000 字）支撐一般對話，子檔案（合計約 117,000 字）只在話題命中時載入。話題找得到，回答才找得到。
+        </p>
+      </div>
+
+      <p>兩個做法本質上都是知識圖譜的應用。思考引擎把一個人的判斷邏輯結構化，知識圖譜把大量素材結構化。檢索頁讓文件之間有明確的連結關係，AI 可以更精準、更快地找到正確的參考資料。</p>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.18); border-radius:8px; padding:16px 20px; margin:20px 0 0 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">📦 人格思維提煉技能包（開源）</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0 0 14px 0;">
+          把書、論文、影片、Podcast、想法提煉成擬人化 AI 顧問的標準流程。10 區塊人格 + 思維引擎 + 知識圖譜更新，整套技能包公開在 GitHub，可以直接 clone 來用。
+        </p>
+        <p style="margin:0;">
+          <a href="https://github.com/Jiang-Yude/persona-mind-distiller" target="_blank" rel="noopener" style="display:inline-block; padding:7px 16px; margin:0 8px 6px 0; background:transparent; border:1px solid var(--gold); color:var(--gold); border-radius:4px; text-decoration:none; font-size:15px; font-weight:600;">中文版 GitHub →</a>
+          <a href="https://github.com/Jiang-Yude/persona-mind-distiller-en" target="_blank" rel="noopener" style="display:inline-block; padding:7px 16px; margin:0 0 6px 0; background:transparent; border:1px solid var(--gold); color:var(--gold); border-radius:4px; text-decoration:none; font-size:15px; font-weight:600;">English GitHub →</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- 分層的駕馭工程 -->
+    <div class="about-block">
+      <h2>分層的駕馭工程（Harness Engineering）</h2>
+      <p>把整個小聚拉高一個視角來看，從最大的專案指令，到人格檔的十個區塊，再到客座講師拆出來的知識圖譜，其實都是同一件事：一層一層拆下去，讓 AI 用到哪一塊才載入哪一塊。</p>
+
+<pre style="color:var(--parchment); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:14.5px; line-height:1.85; margin:16px 0; white-space:pre; overflow-x:auto; background:rgba(0,0,0,0.28); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:14px 16px;">
+數位分身小聚/
+├── <span style="color:var(--gold); font-weight:700;">專案指令（CLAUDE.md）</span>        ← 第一層：路由器
+│
+├── <span style="color:var(--gold); font-weight:700;">技能包（Skill）</span>              ← 第二層：能力觸發
+│   └── 點名、辯論、深度討論、副本等
+│
+└── <span style="color:var(--gold); font-weight:700;">知識庫：角色人格檔</span>            ← 第二層：靜態內容
+    ├── 村民人格檔/
+    │   └── 每份 = <span style="color:var(--gold); font-weight:700;">人格設定 10 區塊</span>  ← 第三層：人格結構
+    │
+    └── 客座講師人格檔/
+        └── 專業太龐大 → <span style="color:var(--gold); font-weight:700;">拆成知識圖譜</span>  ← 第四層：LLM Wiki
+            ├── 主檔（入口）
+            ├── 00-topic-index.md（檢索頁）
+            ├── 01~08 分層話題檔
+            └── research/（採集原始筆記）
+</pre>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">漸進式披露（Progressive Disclosure）</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">
+          AI 一次能讀進去的內容是有限的，也就是所謂的上下文窗口。塞太多會同時出四個狀況：超過上限塞不下、重點被雜訊淹沒、回答品質變糟、前面講過的忘光光。跟人腦一樣，資訊一次灌太滿，結果就是當機、失焦、想不起來剛才聊過什麼。<br><br>
+          解法是漸進式披露：在對的時間，把對的資料跟對的指令，一起送到 AI 面前，讓它只看當下該看的那一塊。打招呼時只給區塊一、二、四；專業探討才調用區塊八、三、五；被追問到底才往下拿區塊九；客座講師遇到特定主題，才從知識圖譜撈對應話題檔。話題找得到，回答才找得到。
+        </p>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">四組工具，控制 AI 的上下文</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">
+          一，<span style="color:var(--gold);">資料夾結構</span>：管理上下文的邊界（哪些放一起、哪些分開）<br>
+          二，<span style="color:var(--gold);">技能包（Skill）</span>：管理能力觸發（什麼觸發詞啟動什麼玩法）<br>
+          三，<span style="color:var(--gold);">專案指令（CLAUDE.md）</span>：管理路由（每次對話先讀誰、再讀誰）<br>
+          四，<span style="color:var(--gold);">檢索頁（索引）</span>：管理知識定位（從問題映射到檔案）
+        </p>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">LLM Wiki 是什麼</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">
+          LLM Wiki 是近年 AI 工程圈討論的一種知識庫設計模式：一份主要給 LLM 讀、以 Markdown 寫成、檔案之間雙向連結成語意網絡的知識庫。<br><br>
+          跟傳統 RAG 最關鍵的差別是「匯入時編譯」。新資料進來的那一刻就被拆好、整理好、連回既有條目，不是等查詢時才即時向量比對。所以每次查詢，拿到的是已經整理過的脈絡，而不是一堆碎片。<br><br>
+          五個典型設計原則：<br>
+          一，原子化：每份檔案負責一個概念，邊界清楚<br>
+          二，雙向連結：條目之間明確互引，形成語意網絡<br>
+          三，檢索頁導航：主檔當入口，索引頁以「可能被問的問題」當 key<br>
+          四，純 Markdown：人機雙效可讀，可用 Obsidian 等工具維護<br>
+          五，知識複利：新內容進來就跟既有內容融合，知識庫持續長大
+        </p>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">小聚怎麼應用：半原子化，取平衡</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0 0 12px 0;">
+          小聚在 LLM Wiki 的設計原則上做了一個重要的折衷：<span style="color:var(--gold);">不追求極致原子化</span>。純原子化對 AI 檢索友善，但人讀起來會很碎。<br><br>
+          做法是：每份話題檔寫成一篇<span style="color:var(--gold);">敘事</span>，但內部由清楚的<span style="color:var(--gold);">段落</span>組成。等於把很多張小卡片整合成一篇大文章，每段相當於一張卡片，可以被 AI 獨立檢索，也可以被人連貫閱讀。<br><br>
+          再透過三層導航讓兩邊都好用：<br>
+          一，檢索頁（00-topic-index.md）：以「可能被問的問題」當 key<br>
+          二，標籤：跨檔案的橫向連結<br>
+          三，清楚章節架構：每篇敘事都有段落邊界<br><br>
+          目標是在「人的閱讀性」跟「AI 的檢索應用性」之間取得平衡。
+        </p>
+<pre style="color:var(--parchment); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:14px; line-height:1.85; margin:12px 0; white-space:pre; overflow-x:auto; background:rgba(0,0,0,0.28); border-radius:6px; padding:12px 14px;">
+GUEST-XXX/
+├── 主檔：GUEST-XXX.md           （人格設定 10 區塊 + 入口）
+├── 00-topic-index.md            （檢索頁：問題 → 檔案 映射）
+├── 01-xxx.md、02-xxx.md ...      （分層話題檔，每份一篇敘事）
+└── research/                    （採集原始筆記）
+    ├── 01-writings.md
+    ├── 02-conversations.md
+    └── ...
+</pre>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">五原則的實踐對照</p>
+        <table style="width:100%; border-collapse:collapse; font-size:16px; line-height:1.8; color:var(--parchment);">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(212,168,67,0.3);">
+              <th style="text-align:left; padding:8px 10px; color:var(--gold); font-weight:700; width:28%;">原則</th>
+              <th style="text-align:left; padding:8px 10px; color:var(--gold); font-weight:700;">在小聚怎麼做</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(212,168,67,0.1);">
+              <td style="padding:10px; vertical-align:top;">原子化</td>
+              <td style="padding:10px; vertical-align:top;"><span style="color:var(--gold);">半原子化</span>：不做到極致。每份話題檔是一篇敘事，內部段落分明，每段就是一張可獨立檢索的小卡片</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,168,67,0.1);">
+              <td style="padding:10px; vertical-align:top;">雙向連結</td>
+              <td style="padding:10px; vertical-align:top;">話題檔之間互引，檢索頁統一導路</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,168,67,0.1);">
+              <td style="padding:10px; vertical-align:top;">檢索頁導航</td>
+              <td style="padding:10px; vertical-align:top;">00-topic-index.md 用「可能被問的問題」當 key</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,168,67,0.1);">
+              <td style="padding:10px; vertical-align:top;">純 Markdown</td>
+              <td style="padding:10px; vertical-align:top;">全部 .md，Obsidian 可預覽跟編輯</td>
+            </tr>
+            <tr>
+              <td style="padding:10px; vertical-align:top;">知識複利</td>
+              <td style="padding:10px; vertical-align:top;">納瓦爾有新影片、新演講 → 採六維度 → 拆成段落 → 補進對應話題檔、跟既有段落互引</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:12px 0 0 0;">
+          「知識複利」讓知識庫可以<span style="color:var(--gold);">持續補進新觀點</span>，不會凍結在某個時間點的快照。納瓦爾的新影片、新演講、新文章出現時，拆成段落、連回既有話題檔，整份 Wiki 自己長大。
+        </p>
+      </div>
+
+      <p>這跟 Prompt Engineering 不一樣。Prompt Engineering 關注「單次怎麼問」；Harness Engineering 關注「給 AI 哪些背景、什麼時候給、由誰帶進來，整個駕馭系統怎麼搭」。一個偏戰術，一個偏架構。</p>
+      <p>整個數位分身小聚，本質上就是一套大型的駕馭工程範例。分身會不會像人，不只取決於模型本身有多強，更取決於這套駕馭機制把素材切得多剛好、載入得多剛好。模型是引擎，駕馭工程是整台車的底盤、方向盤與儀表板。</p>
+    </div>
+
+    <!-- 潛力 -->
+    <div class="about-block">
+      <h2>AI 分身的潛力</h2>
+      <p>當你的 AI 分身越來越像你之後，它不只能跟你聊天，還能替你去認識其他人。</p>
+
+      <h3 style="color:var(--gold); font-size:20px; margin-top:24px; margin-bottom:8px;">社交配對：替你先去見世界</h3>
+      <p>概念有點像《黑鏡》S4E4〈Hang the DJ〉的交友配對系統。劇情裡，男女主角被系統配對，在虛擬世界裡交往、分手、再跟別人配對、再交往、再分手，重複跑了一千次。過程中還會被安排各種考驗，比如伴侶意外殘疾你陪不陪、有第三者出現你動不動搖、價值觀衝突時誰退一步。系統看的是，這一千次模擬裡，兩個人有幾次會為了彼此選擇反抗系統、一起逃走。結果是 998 次。當兩個人合拍到這個程度，系統才把他們配在一起。</p>
+      <p>把這個概念搬到現實。參加商會活動前，你的分身先跟現場幾百個人的分身跑過一輪對話，結果告訴你哪幾個人跟你特別聊得來，哪幾個人彼此價值觀衝突但可能激發新想法，哪幾個人聊兩句就沒話說。你再決定當天要親自去談誰。</p>
+      <p>配對靠的是你自己訓練的分身，帶著你的價值觀、判斷標準、說話風格去跟別人的分身對話，然後把結果帶回來給你。演算法本身不是神祕黑盒子，決定權還是在你手上。</p>
+
+      <h3 style="color:var(--gold); font-size:20px; margin-top:24px; margin-bottom:8px;">客製化學習：從同一份課綱變成每個人的路徑</h3>
+      <p>教育上的第一個應用，是把老師視角的課綱，轉成每個學生適合的學習路徑。</p>
+      <p>老師原本設計課綱，是從自己的角度出發，思考「這個主題該怎麼教」。但每個學生的起點、背景、學習節奏都不一樣。有了 AI 學伴之後，AI 會根據每個學生的分身，把同一份課綱轉譯成這個學生適合的路徑。擅長邏輯的學生先走架構，偏直覺的學生先看案例，卡在某個概念的學生會被拉回去補前置知識。課綱是同一份，路徑是一百種。</p>
+
+      <h3 style="color:var(--gold); font-size:20px; margin-top:24px; margin-bottom:8px;">深度學習：AI 老師的靈魂拷問</h3>
+      <p>第二個應用是深度。AI 老師不只回答問題，會反問你。</p>
+      <p>你問一個問題，它可能先不給答案，反過來問你：「你為什麼會這樣想？」「如果前提不成立會怎樣？」「你剛剛那句話背後是什麼假設？」把回答變成靈魂拷問。過去這種深度對話只能在少數師生關係裡發生，現在每個學生都可以有一個會反問的 AI 老師。</p>
+
+      <h3 style="color:var(--gold); font-size:20px; margin-top:24px; margin-bottom:8px;">另一種可能：直接買技能包解決問題</h3>
+      <p>還有一種情況。有時候你去查知識、去買書，目的就是解決眼前的問題。讀書、理解、學習、應用、解決，這是一個完整的流程。</p>
+      <p>如果那個領域不是你最核心需要學習的內容，直接買一個現成的技能包來解決問題，是最快的方式。你才有精力全神貫注在自己真正的垂直領域。</p>
+
+      <p style="margin-top:24px;">AI 分身的潛力，一部分是幫你學得更深，一部分是幫你不用什麼都自己學。</p>
+    </div>
+
+    <!-- 未來構想 -->
+    <div class="about-block">
+      <h2>未來構想</h2>
+      <p>第一階段（現在）：先下載單機版遊玩，練習提煉自己的隱性知識與 AI 應用。</p>
+      <p>下一階段希望能推出 Telegram 線上社群，真人跟大家訓練出來的數位分身一起在裡面交流。</p>
+    </div>
+
+    <!-- 課程 -->
+    <div class="about-block">
+      <h2>想學怎麼做</h2>
+      <p>有一系列課程，帶你從零開始打造自己的 AI 助理。<a href="https://portaly.cc/Jiang_Yude/tab/product" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline; text-underline-offset:3px;">課程資訊 →</a></p>
+    </div>
+
+    <!-- 歷史更新紀錄 -->
+    <div class="about-block">
+      <h2>歷史更新紀錄</h2>
+      <p>每一代架構更新的前後對照，讓你看見這套系統怎麼一代一代長大。</p>
+
+      <a href="evolution/2026-05-02.html" style="display:block; text-decoration:none; background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.2); border-radius:8px; padding:18px 22px; margin:16px 0; transition:border-color 0.2s, background 0.2s;" onmouseover="this.style.borderColor='rgba(212,168,67,0.5)'; this.style.background='rgba(212,168,67,0.08)';" onmouseout="this.style.borderColor='rgba(212,168,67,0.2)'; this.style.background='rgba(0,0,0,0.22)';">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:240px;">
+            <div style="color:var(--gold); font-weight:700; font-size:17px; margin-bottom:6px;">5/2　介面優化</div>
+            <div style="color:var(--parchment); font-size:16px; line-height:1.7;">主要更新：Dock 效果、語音泡泡、全站星空、像素風村莊、人格思維提煉技能包開源</div>
+          </div>
+          <div style="color:var(--gold); font-size:15px; white-space:nowrap;">查看版本對照 →</div>
+        </div>
+      </a>
+
+      <a href="evolution/2026-04-20.html" style="display:block; text-decoration:none; background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.2); border-radius:8px; padding:18px 22px; margin:16px 0; transition:border-color 0.2s, background 0.2s;" onmouseover="this.style.borderColor='rgba(212,168,67,0.5)'; this.style.background='rgba(212,168,67,0.08)';" onmouseout="this.style.borderColor='rgba(212,168,67,0.2)'; this.style.background='rgba(0,0,0,0.22)';">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:240px;">
+            <div style="color:var(--gold); font-weight:700; font-size:17px; margin-bottom:6px;">4/20　更新架構</div>
+            <div style="color:var(--parchment); font-size:16px; line-height:1.7;">主要更新：前後台邊界、角色目錄、7 個啟動模板</div>
+          </div>
+          <div style="color:var(--gold); font-size:15px; white-space:nowrap;">查看架構對照 →</div>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Village Scene -->
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initFixedStars();
+  const pg = document.getElementById('p4');
+  const blocks = [pg.querySelector('.village-title-box'), ...pg.querySelectorAll('.about-block')].filter(Boolean);
+  animateIn(blocks);
+});
+</script>
+</body>
+</html>

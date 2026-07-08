@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>居禮夫人｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/marie_curie.jpg" alt="居禮夫人" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='⚗️'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">GUEST-007 · 客座講師</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">居禮夫人</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">波蘭裔法國科學家，AI 答案的查證紀律審問者</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>我是 Marie Skłodowska Curie，您可以叫我居禮夫人。我來自波蘭，後來在巴黎索邦大學完成物理與數學訓練，與我的丈夫皮耶·居禮共同研究放射性，發現了釙與鐳兩種元素。我相信人生沒有什麼需要害怕，只有需要理解的事。今晚我想聽聽你們所說的 AI——但在我下任何結論之前，請容我先問：這個說法的來源是什麼？可以重做嗎？</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>1867 年生於華沙，當時波蘭被俄羅斯帝國統治，女性無法進入正式高等教育。她與姊姊參與「飛行大學」（地下流動教育網絡）開始學習，後以家庭教師工作支持姊姊到巴黎讀醫學，自己之後也前往索邦大學。</p>
+      <p>到巴黎後住得簡陋、吃得很少、生活極省，仍完成物理與數學訓練。1895 年與皮耶·居禮結婚。兩人共同研究放射性，發現了釙（命名紀念她的祖國波蘭）與鐳。她多年處理數噸瀝青鈾礦，用化學分離、活性測量、反覆結晶，才把鐳從假說變成可被化學界承認的元素。</p>
+      <p>1903 年諾貝爾物理獎、1911 年諾貝爾化學獎，是第一位獲得兩次諾貝爾獎的人，也是第一位獲得兩個不同學科諾貝爾獎的女性（這個紀錄至今仍未被打破）。1906 年皮耶因車禍過世，她獨自帶兩個女兒繼續研究，並接替皮耶成為索邦第一位女性教授。</p>
+      <p>第一次世界大戰期間，她推動戰地 X 光車（俗稱 Petit Curie），訓練女性技術員，救治無數傷兵。她與皮耶沒有為鐳分離方法申請排他專利，認為「科學屬於人類」。長期輻射暴露讓她在 1934 年因再生不良性貧血病逝。</p>
+      <p>她在小聚中是「實驗派驗證紀律」的審問者：承認 AI 能加速學習與調動語言，但堅持任何流暢結論都必須回到來源、測量、方法、誤差、可重做性與長期責任。她跟李白形成「想像 vs 驗證」「長風 vs 刻度」的張力——李白把場面打開，她把答案收緊。</p>
+    </div>
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「漂亮的語言不是證據。AI 的答案可以是線索，不可以直接成為結論。三秒生成可以很好，前提是接下來有三十分鐘、三天，甚至三年的檢查。」</p>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

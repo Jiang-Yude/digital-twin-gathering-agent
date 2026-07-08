@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026-04-20 架構演進｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .evo-columns {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: 0;
+      margin: 20px 0 10px;
+    }
+    @media (max-width: 768px) {
+      .evo-columns {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .evo-arrow { display: none; }
+    }
+    .evo-col {
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(212,168,67,0.12);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .evo-col-before { border-color: rgba(168,76,58,0.25); }
+    .evo-col-after  { border-color: rgba(212,168,67,0.35); }
+    .evo-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 24px;
+    }
+    .evo-tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 12px;
+    }
+    .evo-tag-before { background: rgba(168,76,58,0.25); color: #e7a697; }
+    .evo-tag-after  { background: rgba(212,168,67,0.25); color: var(--gold); }
+    .evo-col h3 {
+      color: var(--gold);
+      font-size: 18px;
+      margin: 14px 0 8px 0;
+      font-weight: 700;
+    }
+    .evo-col h3:first-of-type { margin-top: 0; }
+    .evo-col ul {
+      margin: 0 0 8px 0;
+      padding-left: 20px;
+      color: var(--parchment);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+    .evo-col li { margin-bottom: 4px; }
+    .evo-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 768px) {
+      .evo-summary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .evo-num-card {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(212,168,67,0.2);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .evo-num-card .num {
+      font-size: 36px;
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .evo-num-card .label {
+      color: var(--textMuted);
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .evo-num-card .desc {
+      color: var(--parchment);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .evo-timeline {
+      margin: 16px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .evo-timeline li {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(212,168,67,0.15);
+      color: var(--parchment);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .evo-timeline li:last-child { border-bottom: none; }
+    .evo-timeline .date {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .evo-timeline strong { color: var(--gold); }
+    .evo-back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 15px;
+      border: 1px solid rgba(212,168,67,0.3);
+      background: rgba(212,168,67,0.08);
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .evo-back:hover {
+      background: rgba(212,168,67,0.18);
+    }
+    .evo-meta {
+      color: var(--textMuted);
+      font-size: 14px;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+    .evo-template-list {
+      counter-reset: step;
+      padding-left: 0;
+      list-style: none;
+    }
+    .evo-template-list li {
+      counter-increment: step;
+      padding: 10px 0 10px 42px;
+      position: relative;
+      border-bottom: 1px dashed rgba(212,168,67,0.1);
+      color: var(--parchment);
+      font-size: 16px;
+    }
+    .evo-template-list li:last-child { border-bottom: none; }
+    .evo-template-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 28px;
+      height: 28px;
+      background: rgba(212,168,67,0.18);
+      border: 1px solid rgba(212,168,67,0.4);
+      color: var(--gold);
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn active" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active" id="p4">
+  <div class="about-wrap">
+
+    <a class="evo-back" href="../about.html">← 回到深入了解</a>
+
+    <div class="village-title">
+      <div class="village-title-box">
+        <h1>2026-04-20 架構演進</h1>
+        <div class="subtitle">前後台邊界、角色目錄、7 個啟動模板</div>
+      </div>
+    </div>
+
+    <div class="evo-meta">
+      系列：數位分身小聚 · 架構演進第 1 代　｜　日期：2026-04-20
+    </div>
+
+    <!-- 這次更新做了什麼 -->
+    <div class="about-block">
+      <h2>這次更新做了什麼</h2>
+      <p>主系統在企劃層新增三份架構文件，補上原本缺的總覽與模板，並新增一條結構分離軸線。同時把客座講師從 1 位擴充到 5 位（主系統），NPC 多了導覽員阿妮。</p>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">三份新架構文件</p>
+        <p style="color:var(--parchment); font-size:16px; line-height:2; margin:0;">
+          <span style="color:var(--gold);">A · 前後台邊界</span>：把「使用者體驗的沉浸式內容」跟「AI 執行的系統協定」分開<br>
+          <span style="color:var(--gold);">B · 角色目錄總表</span>：38 個編號位置的完整全景圖<br>
+          <span style="color:var(--gold);">C · 角色啟動提示模板</span>：7 種可複製貼上的啟動流程模板
+        </p>
+      </div>
+    </div>
+
+    <!-- 新舊架構一眼看 -->
+    <div class="about-block">
+      <h2>新舊架構 一眼看</h2>
+      <p>原本的三層架構（指令 / 設定檔 / 技能包）維持不變。新增的是第二條分離軸線跟三份企劃層總覽文件。</p>
+
+      <div class="evo-columns">
+        <div class="evo-col evo-col-before">
+          <span class="evo-tag evo-tag-before">BEFORE · 2026-02</span>
+          <h3>三層架構</h3>
+          <ul>
+            <li>專案指令（CLAUDE.md）</li>
+            <li>設定檔</li>
+            <li>技能包 Skill</li>
+          </ul>
+          <h3>一條分離軸線</h3>
+          <ul><li>邏輯 ↔ 資料</li></ul>
+          <h3>企劃層沒有總覽</h3>
+          <ul>
+            <li>角色散在 3 個資料夾</li>
+            <li>啟動方式散在 3 份文件</li>
+          </ul>
+        </div>
+        <div class="evo-arrow">→</div>
+        <div class="evo-col evo-col-after">
+          <span class="evo-tag evo-tag-after">AFTER · 2026-04</span>
+          <h3>三層架構（不變）</h3>
+          <ul>
+            <li>專案指令、設定檔、技能包</li>
+          </ul>
+          <h3>兩條分離軸線</h3>
+          <ul>
+            <li>邏輯 ↔ 資料（原有）</li>
+            <li><strong style="color:var(--gold);">前台 ↔ 後台（新增）</strong></li>
+          </ul>
+          <h3>企劃層補上三份總覽</h3>
+          <ul>
+            <li>A：前後台工程邊界</li>
+            <li>B：38 角色編號總表</li>
+            <li>C：7 種啟動提示模板</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 前後台邊界 -->
+    <div class="about-block">
+      <h2>新軸線 · 前台 vs 後台</h2>
+      <p>原本的 CLAUDE.md 把「村長的口頭禪」（劇本）跟「Preview 的 SSE 推送協定」（系統）混在一起。維護者要改劇本，很容易撞到旁邊的系統規格。新的邊界文件把這條線畫出來。</p>
+
+      <div class="evo-columns">
+        <div class="evo-col evo-col-before">
+          <span class="evo-tag evo-tag-before">BEFORE</span>
+          <h3>同一份文件兩種語言混寫</h3>
+          <ul>
+            <li>村長開場設定（台詞 + 流程擠在一起）</li>
+            <li>先知設定（本質 + 系統架構）</li>
+            <li>Preview 對話介面（推送協定 + 呈現規則）</li>
+          </ul>
+        </div>
+        <div class="evo-arrow">→</div>
+        <div class="evo-col evo-col-after">
+          <span class="evo-tag evo-tag-after">AFTER</span>
+          <h3>兩類內容明確歸屬</h3>
+          <ul>
+            <li>前台：角色語氣、動作、場景描寫、打招呼台詞</li>
+            <li>後台：觸發詞路由、載入順序、推送協定、分批生成</li>
+            <li><strong style="color:var(--gold);">跨兩邊的機制</strong>（點名、副本、辯論）拆兩份文件</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 角色目錄 -->
+    <div class="about-block">
+      <h2>角色目錄 · 從散亂到全景</h2>
+      <p>過去要知道村裡有誰，得同時翻四個地方。現在一份目錄看完，<strong style="color:var(--gold);">38 個編號位置</strong>都有明確的設定檔路徑。</p>
+
+      <div class="evo-summary-grid">
+        <div class="evo-num-card">
+          <div class="num">6</div>
+          <div class="label">NPC</div>
+          <div class="desc">先知／村長／老教授／茶館／酒館／阿妮</div>
+        </div>
+        <div class="evo-num-card">
+          <div class="num">5</div>
+          <div class="label">客座講師</div>
+          <div class="desc">GUEST-001 ~ 005</div>
+        </div>
+        <div class="evo-num-card">
+          <div class="num">24</div>
+          <div class="label">村民</div>
+          <div class="desc">000-001 ~ 000-050（跳號）</div>
+        </div>
+        <div class="evo-num-card">
+          <div class="num">2</div>
+          <div class="label">副本角色</div>
+          <div class="desc">中醫診所-001／西蓮淨苑-001</div>
+        </div>
+      </div>
+
+      <p style="margin-top:18px;">加上路人甲（000-000），共 <strong style="color:var(--gold);">38 個編號位置</strong>。每位都有編號、名稱、設定檔路徑、權限層級、所屬技能包。</p>
+    </div>
+
+    <!-- 客座講師時間軸 -->
+    <div class="about-block">
+      <h2>客座講師 · 從 1 位到 5 位</h2>
+      <p>兩個月內客座講師陣容擴充 5 倍，每位都有完整的分層知識架構。</p>
+
+      <ul class="evo-timeline">
+        <li>
+          <span class="date">2026-02</span>
+          <div><strong>GUEST-001 納瓦爾老師</strong>　財富、槓桿、專屬知識、判斷力｜首位分層附件示範（主檔 8,000 字 + 附件 117,000 字）</div>
+        </li>
+        <li>
+          <span class="date">2026-03</span>
+          <div><strong>GUEST-002 黃老中醫</strong>　黃帝內經、治未病｜綁定中醫診所副本</div>
+        </li>
+        <li>
+          <span class="date">2026-03</span>
+          <div><strong>GUEST-003 悉達多老師</strong>　求道、中道、生老病死｜時間線停在菩提樹下尚未成道</div>
+        </li>
+        <li>
+          <span class="date">2026-04</span>
+          <div><strong>GUEST-004 陰陽哥</strong>　凡事兩面看、底層邏輯、籌碼｜方法論引擎 + 五主題附件</div>
+        </li>
+        <li>
+          <span class="date">2026-04</span>
+          <div><strong>GUEST-005 掃地機器僧</strong>　佛法與 AI、眾生平等、化身檢索｜村裡唯一可上網查資料的角色，九份附件</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 啟動方式 -->
+    <div class="about-block">
+      <h2>啟動方式 · 從翻三本書到複製貼上</h2>
+      <p>過去請一個角色出場，維護者得翻 CLAUDE.md 查觸發詞、翻 SKILL.md 看流程、翻副本規則找進出邏輯。現在 7 種模板直接複製貼上。</p>
+
+      <ol class="evo-template-list">
+        <li>阿妮導覽入口（預設開場）</li>
+        <li>村長主持（明確呼叫或任務意圖）</li>
+        <li>全員點名（自我介紹）</li>
+        <li>村民單人深度對話</li>
+        <li>客座講師被邀請</li>
+        <li>副本進入（中醫診所／西蓮淨苑）</li>
+        <li>先知觸發（「請問先知」四字）</li>
+      </ol>
+
+      <p style="margin-top:14px; color:var(--textMuted); font-size:15px;">每個模板含：觸發條件 → 必填欄位 → 可複製的提示詞段落 → 輸出格式預期。</p>
+    </div>
+
+    <!-- 對參與者的意義 -->
+    <div class="about-block">
+      <h2>對參與者的意義</h2>
+      <p>這一代更新屬於企劃層的補強，玩起來的體驗不會突然變不一樣。但對新加入、或想自己建村的人來說，現在多了三份「一看就能上手」的總覽文件：</p>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--parchment); font-size:16px; line-height:2; margin:0;">
+          <span style="color:var(--gold); font-weight:700;">想知道村裡有誰</span>　→ 看角色目錄總表<br>
+          <span style="color:var(--gold); font-weight:700;">想自己加角色</span>　→ 照目錄維護規則走<br>
+          <span style="color:var(--gold); font-weight:700;">想請某個角色出場</span>　→ 抄啟動模板<br>
+          <span style="color:var(--gold); font-weight:700;">想新增機制</span>　→ 照前後台邊界判斷放哪裡
+        </p>
+      </div>
+
+      <p>未來每一代架構更新，都會在「深入了解」底部的歷史更新紀錄區留一頁這樣的對照，讓後來的人看得見這套系統怎麼一代一代長大的。</p>
+    </div>
+
+    <a class="evo-back" href="../about.html">← 回到深入了解</a>
+
+  </div>
+</div>
+
+<!-- Village Scene -->
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const pg = document.getElementById('p4');
+  const blocks = [pg.querySelector('.village-title-box'), ...pg.querySelectorAll('.about-block')].filter(Boolean);
+  animateIn(blocks);
+});
+</script>
+</body>
+</html>

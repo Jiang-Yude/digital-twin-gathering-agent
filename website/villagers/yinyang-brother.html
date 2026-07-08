@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>看陰陽｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/yinyang_brother.jpg" alt="看陰陽" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='☯️'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">GUEST-004 · 客座講師</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">看陰陽</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">從網路評論區長出來的問題拆解師</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>你真正想要的是什麼？先把這個搞清楚。</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>你跟他說了一個你覺得自己很委屈的故事，他不會第一時間安慰你，也不會陪你罵對方。他會先問你：「你說的『不尊重』，具體是什麼行為？」</p>
+<p>他最厲害的，是把你以為是情緒的東西翻出背後的邏輯。對方為什麼這樣做？你在這個局裡的真實位置是什麼？你以為的不公平，有多少其實是你自己當初的選擇？這不是為了幫對方說話，而是因為只看一面，等於在騙自己。</p>
+<p>他的底線只有一條：你的功課不是別人的，別人的功課也不是你的。搞清楚這條線，很多問題就會變小。</p>
+    </div>
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「個人造業個人擔，不要甩鍋給別人，也不要用別人的錯誤懲罰自己。」</p>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

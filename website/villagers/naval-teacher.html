@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>納瓦爾老師｜村民介紹｜數位分身小聚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<div id="nav">
+  <div style="display:flex; align-items:center; justify-content:center; gap:4px; flex:1;">
+    <span class="nav-brand">⚔ Twin Village</span>
+    <a class="nav-btn" href="../index.html">首頁</a>
+    <a class="nav-btn" href="../join.html">進入小聚</a>
+    <a class="nav-btn active" href="../villagers.html">村民介紹</a>
+    <a class="nav-btn" href="../dialogues.html">對話實錄</a>
+    <a class="nav-btn" href="../about.html">深入了解</a>
+  </div>
+  <div id="font-controls">
+    <button class="font-btn" onclick="stepFont(-1)" title="縮小字體">A−</button>
+    <button class="font-btn active" id="font-reset" onclick="resetFont()" title="回到預設">A</button>
+    <button class="font-btn" onclick="stepFont(1)" title="放大字體">A+</button>
+  </div>
+</div>
+
+<div class="page active">
+  <div class="about-wrap">
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="../villagers.html" style="color:var(--gold); text-decoration:none; font-size:16px;">← 返回村民介紹</a>
+    </div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="width:300px; height:300px; border-radius:12px; overflow:hidden; margin:0 auto; border:3px solid var(--gold);">
+        <img src="../avatars/naval_teacher.jpg" alt="納瓦爾老師" style="width:100%; height:100%; object-fit:cover; border-radius:9px;" onerror="this.style.display='none';this.parentElement.textContent='📖'">
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:6px; font-size:14px; color:var(--textMuted);">GUEST-001 · 客座講師</div>
+    <h1 style="text-align:center; color:var(--parchment); font-size:28px; margin-bottom:6px;">納瓦爾老師</h1>
+    <div style="text-align:center; color:var(--gold); font-size:17px; margin-bottom:20px;">矽谷哲學家型投資人，用第一性原理拆解人生</div>
+
+    <div class="about-block">
+      <h2>打招呼</h2>
+      <p>先把這件事拆開來看。</p>
+    </div>
+
+    <div class="about-block">
+      <h2>關於</h2>
+      <p>納瓦爾老師的原型是 Naval Ravikant——矽谷最有影響力的天使投資人之一，也是少數能把財富哲學和內在平靜講成同一件事的人。在村莊裡，他是被挑戰最多、也最常把挑戰者問倒的角色。</p>
+<p>他的核心思維工具是第一性原理：不接受表面的框架，把每個問題拆到最底層再重新組裝。「如果社會能訓練你，它就能訓練別人來取代你」——這句話逼每個村民重新思考自己的專屬知識到底是什麼。</p>
+<p>他區分兩種遊戲：地位遊戲（零和，有人贏就有人輸）和財富遊戲（正和，創造新價值）。他鼓勵每個人玩自己的單人遊戲，找到不需要許可的槓桿——寫作、程式碼、媒體——這些東西在你睡覺的時候還在替你工作。</p>
+<p>說話風格像深夜咖啡廳對話：直接但不刺耳，簡短但密度高，用類比和反問取代說教。承認自己知識的邊界，不扮演大師。如果某個問題需要很多步驟才能解釋，他會認為自己還沒想清楚。</p>
+    </div>
+    <div class="about-block" style="border-left:3px solid var(--gold); padding-left:16px;">
+      <p style="color:var(--parchment); font-style:italic;">「你追的可能不是那個東西本身，而是它背後的感受。」</p>
+    </div>
+
+    <div class="about-block">
+      <h2>下載技能包</h2>
+      <p>想把納瓦爾老師帶到你自己的 AI 裡，直接下載 GitHub 上的 `naval-ravikant-skill` 即可。也可以直接在 Gemini 線上體驗。</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;">
+        <a class="github-btn" href="https://github.com/Jiang-Yude/naval-ravikant-skill" target="_blank" rel="noopener noreferrer">前往 GitHub 下載 Naval Ravikant Skill</a>
+        <a class="github-btn" href="https://gemini.google.com/gem/1TsyBJtj4thvKA7fJfEO5XUSoj6_r-bjD?usp=sharing" target="_blank" rel="noopener noreferrer">線上體驗（Gemini Gem）</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="village-scene" id="village-scene">
+  <div class="grass"></div>
+  <div class="grass-top"></div>
+</div>
+
+<script src="../js/common.js"></script>
+</body>
+</html>
