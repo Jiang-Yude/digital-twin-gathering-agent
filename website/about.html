@@ -132,7 +132,7 @@ CLAUDE.md                       ← 路由與啟動指令</pre>
           <span style="color:var(--gold); font-weight:700;">一、專案指令（CLAUDE.md）</span><br>
           路由器。每次對話都讀，決定誰來接、什麼時候調動哪個技能包。<br><br>
           <span style="color:var(--gold); font-weight:700;">二、知識庫（角色人格檔）</span><br>
-          靜態內容。每個角色的人格設定檔（十個區塊、含三層決策系統：價值主張、思維模式、底層邏輯），按需載入。<br><br>
+          靜態內容。每個角色的人格設定檔按需載入；新建或重整人格時，以最新版中文版「人格思維提煉」技能包為準。<br><br>
           <span style="color:var(--gold); font-weight:700;">三、技能包（Skill）</span><br>
           特殊玩法。辯論、深度討論、點名、副本探索等，觸發才啟動。
         </p>
@@ -162,36 +162,54 @@ CLAUDE.md                       ← 路由與啟動指令</pre>
       <p>數位分身的做法，是把一堆文件經過清理、重整、分層、建構檢索入口之後，才交給 AI。每一份設定檔和客座講師的知識庫都走同一套流程。</p>
 
       <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
-        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">個人人格檔的十個區塊（第十選用）</p>
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">技能包是編譯器，人格設定檔是成品</p>
         <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0 0 12px 0;">
-          每份人格檔都按同一套結構製作，每個區塊都是獨立的文件段落，就像一個樹狀資料夾：
+          「人格思維提煉」技能包是一台<span style="color:var(--gold);">編譯器</span>：把原始素材經過整理、提煉、查證、編譯，產出一份<span style="color:var(--gold);">十區塊的人格設定檔</span>。設定檔是預先完成的成品，數位分身小聚對話時直接讀取成品，不臨時提煉、不現場生成思維引擎、不另外載入一顆思維引擎。
+        </p>
+        <p style="color:var(--gold); font-weight:600; font-size:16px; margin:0 0 8px 0;">流程：</p>
+<pre style="color:var(--parchment); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:14.5px; line-height:1.85; margin:0 0 12px 0; white-space:pre; overflow-x:auto; background:rgba(0,0,0,0.28); border-radius:6px; padding:14px 16px;">
+原始素材（書、影片、訪談、想法……）
+        ↓
+<span style="color:var(--gold); font-weight:700;">人格思維提煉技能包（編譯器）</span>
+  整理 → 提煉 → 查證 → 編譯
+  八模組深入提煉，結果寫回對應區塊
+        ↓
+<span style="color:var(--gold); font-weight:700;">十區塊人格設定檔（預先完成的成品）</span>
+        ↓
+數位分身小聚直接讀取成品
+</pre>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">十區塊人格設定檔</p>
+        <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0 0 12px 0;">
+          下面是中文版技能包 v1.6 的標準。村莊早期角色檔保留原結構，後續新建或重整時採用這一版；現有角色檔尚未全部遷移。
         </p>
 <pre style="color:var(--parchment); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:14.5px; line-height:1.85; margin:0 0 12px 0; white-space:pre; overflow-x:auto; background:rgba(0,0,0,0.28); border-radius:6px; padding:14px 16px;">
-個人人格檔/
-├── 01-快速摘要.md
-├── 02-基本資訊.md            （一句話自介、專業領域、興趣領域）
-├── <span style="color:var(--gold); font-weight:700;">03-價值主張錨點.md        ← 思考引擎</span>
+人格設定檔/
+├── <span style="color:var(--gold); font-weight:700;">01-快速摘要與出場定位.md</span>
+├── 02-基本資訊.md
+├── <span style="color:var(--gold); font-weight:700;">03-價值主張錨點.md        ← 思維引擎</span>
 ├── 04-溝通風格.md
-├── <span style="color:var(--gold); font-weight:700;">05-思維模式.md            ← 思考引擎</span>
+├── <span style="color:var(--gold); font-weight:700;">05-思維模式.md            ← 思維引擎</span>
 ├── 06-人際互動.md
 ├── 07-興趣與話題地圖.md
 ├── 08-專業能力與工作流程.md
-├── <span style="color:var(--gold); font-weight:700;">09-底層邏輯與判斷標準.md  ← 思考引擎</span>
-└── 10-人設反差點.md          （選用：隱藏的反差萌）
+├── <span style="color:var(--gold); font-weight:700;">09-底層邏輯與判斷標準.md  ← 思維引擎</span>
+└── 10-人設反差點.md
++ 控制層（十一認識論邊界、十二Anti-patterns、十三速查）
++ 安全聲明
 </pre>
         <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">
-          其中第三區（價值主張）、第五區（思維模式）、第九區（底層邏輯）三個區塊合起來，構成這個角色的思考引擎。第十區「人設反差點」是選用，沒有也能運作，有了更立體。
+          第三區（價值主張）、第五區（思維模式）、第九區（底層邏輯）合起來就是思維引擎：八模組在編譯階段深入提煉的結果，事先寫回這三個區塊。第十區「人設反差點」是正式項目，讓角色的公開形象與另一面都有來源可追溯；來源不足就標「待補來源」，不替角色編故事。
         </p>
       </div>
 
       <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:16px 20px; margin:16px 0;">
-        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">三層決策系統（思考引擎）</p>
+        <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">編譯階段怎麼工作：八模組</p>
         <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0;">
-          概念類似 Claude 的 Constitutional AI，給的是一套判斷邏輯，讓 AI 遇到新情況時能自己推導，而不是逐條列舉所有情境的正確回應。<br><br>
-          第三區「價值主張錨點」：我選擇了什麼（結果）<br>
-          第五區「思維模式」：我怎麼選擇（動作）<br>
-          第九區「底層邏輯」：我憑什麼相信這樣選是對的（信念）<br><br>
-          如果只給範例，分身碰到沒寫過的情境就會卡住。給的是判斷邏輯，分身遇到新的情境時就有依據可以推導出符合這個人風格的回應。
+          八模組是<span style="color:var(--gold);">編譯階段</span>的深入提煉與品質檢查工具：核心心智模型、決策啟發式、表達風格、回答工作流、智識譜系、內在張力、來源追溯、框架衝突處理。每個模組的提煉結果事先寫回十區塊的對應位置，不是獨立附在設定檔後面的層。<br><br>
+          遇到精確事實、數學、程式或時間敏感資料時，先用中性流程查證，再交給人格設定檔解讀與取捨；人格設定檔不自行補事實。
         </p>
       </div>
 
@@ -209,11 +227,10 @@ CLAUDE.md                       ← 路由與啟動指令</pre>
       <div style="background:rgba(0,0,0,0.22); border:1px solid rgba(212,168,67,0.18); border-radius:8px; padding:16px 20px; margin:20px 0 0 0;">
         <p style="color:var(--gold); font-weight:700; font-size:17px; margin:0 0 8px 0;">📦 人格思維提煉技能包（開源）</p>
         <p style="color:var(--parchment); font-size:17px; line-height:2; margin:0 0 14px 0;">
-          把書、論文、影片、Podcast、想法提煉成擬人化 AI 顧問的標準流程。10 區塊人格 + 思維引擎 + 知識圖譜更新，整套技能包公開在 GitHub，可以直接 clone 來用。
+          這台編譯器的完整流程公開在 GitHub：十區塊人格設定檔範本、八模組編譯指引、知識圖譜更新 SOP，整套中文版技能包可以直接 clone 來用。
         </p>
         <p style="margin:0;">
-          <a href="https://github.com/Jiang-Yude/persona-mind-distiller" target="_blank" rel="noopener" style="display:inline-block; padding:7px 16px; margin:0 8px 6px 0; background:transparent; border:1px solid var(--gold); color:var(--gold); border-radius:4px; text-decoration:none; font-size:15px; font-weight:600;">中文版 GitHub →</a>
-          <a href="https://github.com/Jiang-Yude/persona-mind-distiller-en" target="_blank" rel="noopener" style="display:inline-block; padding:7px 16px; margin:0 0 6px 0; background:transparent; border:1px solid var(--gold); color:var(--gold); border-radius:4px; text-decoration:none; font-size:15px; font-weight:600;">English GitHub →</a>
+          <a href="https://github.com/Jiang-Yude/persona-mind-distiller" target="_blank" rel="noopener" style="display:inline-block; padding:7px 16px; margin:0 0 6px 0; background:transparent; border:1px solid var(--gold); color:var(--gold); border-radius:4px; text-decoration:none; font-size:15px; font-weight:600;">GitHub →</a>
         </p>
       </div>
     </div>
@@ -221,7 +238,7 @@ CLAUDE.md                       ← 路由與啟動指令</pre>
     <!-- 分層的駕馭工程 -->
     <div class="about-block">
       <h2>分層的駕馭工程（Harness Engineering）</h2>
-      <p>把整個小聚拉高一個視角來看，從最大的專案指令，到人格檔的十個區塊，再到客座講師拆出來的知識圖譜，其實都是同一件事：一層一層拆下去，讓 AI 用到哪一塊才載入哪一塊。</p>
+      <p>把整個小聚拉高一個視角來看，從最大的專案指令，到新版人格設定檔的十區塊，再到客座講師拆出來的知識圖譜，其實都是同一件事：一層一層拆下去，讓 AI 用到哪一塊才載入哪一塊。</p>
 
 <pre style="color:var(--parchment); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:14.5px; line-height:1.85; margin:16px 0; white-space:pre; overflow-x:auto; background:rgba(0,0,0,0.28); border:1px solid rgba(212,168,67,0.12); border-radius:8px; padding:14px 16px;">
 數位分身小聚/
@@ -232,7 +249,7 @@ CLAUDE.md                       ← 路由與啟動指令</pre>
 │
 └── <span style="color:var(--gold); font-weight:700;">知識庫：角色人格檔</span>            ← 第二層：靜態內容
     ├── 村民人格檔/
-    │   └── 每份 = <span style="color:var(--gold); font-weight:700;">人格設定 10 區塊</span>  ← 第三層：人格結構
+    │   └── 新建／重整 = <span style="color:var(--gold); font-weight:700;">十區塊人格設定檔</span>  ← 第三層：人格結構
     │
     └── 客座講師人格檔/
         └── 專業太龐大 → <span style="color:var(--gold); font-weight:700;">拆成知識圖譜</span>  ← 第四層：LLM Wiki
@@ -287,7 +304,7 @@ CLAUDE.md                       ← 路由與啟動指令</pre>
         </p>
 <pre style="color:var(--parchment); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:14px; line-height:1.85; margin:12px 0; white-space:pre; overflow-x:auto; background:rgba(0,0,0,0.28); border-radius:6px; padding:12px 14px;">
 GUEST-XXX/
-├── 主檔：GUEST-XXX.md           （人格設定 10 區塊 + 入口）
+├── 主檔：GUEST-XXX.md           （人格設定 + 入口）
 ├── 00-topic-index.md            （檢索頁：問題 → 檔案 映射）
 ├── 01-xxx.md、02-xxx.md ...      （分層話題檔，每份一篇敘事）
 └── research/                    （採集原始筆記）
