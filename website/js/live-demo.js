@@ -35,7 +35,7 @@
       kind: 'ai',
       badge: 'AI',
       aiLabel: '江江的 AI 助教',
-      avatar: null,
+      avatar: 'avatars/live/mika.jpg',
       color: '#6F5FA8',
     },
     朵拉: {
@@ -43,14 +43,14 @@
       kind: 'ai',
       badge: 'AI',
       aiLabel: '江江的 AI 小編',
-      avatar: null,
+      avatar: 'avatars/live/dora.jpg',
       color: '#8D5B8F',
     },
     湯老師: {
       name: '湯老師',
       kind: 'human',
       badge: '本人',
-      avatar: 'avatars/michael_tang.jpg',
+      avatar: 'avatars/live/tang.jpg',
       color: '#8B6D52',
     },
     阿湯哥: {
@@ -58,18 +58,19 @@
       kind: 'ai',
       badge: 'AI',
       aiLabel: '湯老師的 AI',
-      avatar: null,
+      avatar: 'avatars/live/atang.jpg',
       color: '#4E7B8B',
     },
     Vicky: {
       name: 'Vicky',
       kind: 'human',
       badge: '本人',
-      avatar: null,
+      avatar: 'avatars/live/vicky.jpg',
       color: '#B57252',
     },
     旅貓: {
       name: '旅貓',
+      glyph: '🐈',
       kind: 'ai',
       badge: 'AI',
       aiLabel: 'Vicky 的 AI 旅行秘書',
@@ -80,7 +81,7 @@
       name: '星星',
       kind: 'human',
       badge: '本人',
-      avatar: null,
+      avatar: 'avatars/live/star.jpg',
       color: '#B3883F',
     },
     小木: {
@@ -88,7 +89,7 @@
       kind: 'ai',
       badge: 'AI',
       aiLabel: '星星的 AI',
-      avatar: null,
+      avatar: 'avatars/live/xiaomu.jpg',
       color: '#6B7F4E',
     },
     艾比: {
@@ -305,7 +306,7 @@
     const wrap = document.createElement('div');
     wrap.className = `demo-avatar is-${charInfo.kind}`;
 
-    const initial = Array.from(charInfo.name)[0] || '?';
+    const initial = charInfo.glyph || Array.from(charInfo.name)[0] || '?';
 
     const applyFallback = () => {
       wrap.textContent = initial;
