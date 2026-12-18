@@ -338,6 +338,85 @@
   background: rgba(217, 107, 94, 0.15);
 }
 
+/* ── 小聚值班時段狀態列 ── */
+.live-page .session-bar {
+  background: rgba(25, 20, 15, 0.85);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.live-page .session-bar.is-active {
+  background: rgba(122, 184, 122, 0.1);
+  border-bottom-color: rgba(122, 184, 122, 0.35);
+}
+
+.live-page .session-bar.is-standby {
+  background: rgba(212, 168, 67, 0.1);
+  border-bottom-color: rgba(212, 168, 67, 0.35);
+}
+
+.live-page .session-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.live-page .session-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--textMuted);
+}
+
+.live-page .session-dot.is-active {
+  background: var(--live-success);
+  box-shadow: 0 0 8px var(--live-success);
+}
+
+.live-page .session-dot.is-standby {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.live-page .session-dot.is-scheduled {
+  background: var(--copper);
+}
+
+.live-page .session-status-text {
+  font-size: calc(14px * var(--live-font-scale, 1));
+  color: var(--parchment);
+  line-height: 1.4;
+}
+
+.live-page .session-controls,
+.live-page .session-manage-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.live-page .session-time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.live-page .active-ai-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .live-page .paused-banner {
   background: rgba(217, 107, 94, 0.16);
   border-bottom: 1px solid var(--live-danger);
@@ -1076,6 +1155,19 @@
   .live-page .topbar-right .btn {
     padding: 5px 9px;
     font-size: calc(13px * var(--live-font-scale, 1));
+  }
+
+  .live-page .session-bar {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .live-page .session-status-text {
+    font-size: calc(13px * var(--live-font-scale, 1));
+  }
+
+  .live-page .session-time-grid {
+    grid-template-columns: 1fr;
   }
 
   .live-page .members-bar {

@@ -13,6 +13,7 @@ import {
   readJsonBody,
 } from '../../lib/http.js';
 import { MAX_AI_STREAK } from '../../lib/rules.js';
+import { computeRoomSession } from '../../lib/session.js';
 
 export async function onRequestOptions() {
   return optionsResponse();
@@ -79,8 +80,10 @@ export async function onRequestPost(context) {
         id: roomId,
         name,
         invite_code: inviteCode,
+        created_by: human.id,
         ai_streak: 0,
         ai_streak_limit: MAX_AI_STREAK,
+        session: computeRoomSession(null, [], now),
         created_at: now,
       },
     },

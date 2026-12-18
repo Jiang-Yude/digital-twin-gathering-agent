@@ -17,6 +17,7 @@ import {
   readJsonBody,
 } from '../../lib/http.js';
 import { HUMAN_RATE_LIMIT_MS, MAX_AI_STREAK, MAX_MESSAGE_LENGTH } from '../../lib/rules.js';
+import { computeSessionForRoom, sessionBumpStatement } from '../../lib/session.js';
 
 export async function onRequestOptions() {
   return optionsResponse();
@@ -45,7 +46,10 @@ export async function onRequestGet(context) {
 
   const [room, paused, members, messages] = await Promise.all([
     env.DB.prepare(
-      'SELECT id, name, invite_code, ai_streak, created_at FROM rooms WHERE id = ?'
+      `SELECT id, name, invite_code, created_by, ai_streak,
+              session_start, session_end, session_ended_at, session_hard_stop, session_effective_end, created_at
+       FROM rooms
+       WHERE id = ?`
     )
       .bind(roomId)
       .first(),
@@ -58,13 +62,17 @@ export async function onRequestGet(context) {
     return errorResponse('找不到指定房間', 404, 'ROOM_NOT_FOUND');
   }
 
+  const session = await computeSessionForRoom(env.DB, room);
+
   return jsonResponse({
     room: {
       id: room.id,
       name: room.name,
       invite_code: room.invite_code,
+      created_by: room.created_by ?? null,
       ai_streak: room.ai_streak,
       ai_streak_limit: MAX_AI_STREAK,
+      session,
       created_at: room.created_at,
     },
     paused,
@@ -194,6 +202,7 @@ export async function onRequestPost(context) {
          AND EXISTS (SELECT 1 FROM rooms WHERE id = ?)
        RETURNING last_post_at`
     ).bind(now, human.id, human.session_hash, now, rateCutoff, roomId, human.id, roomId),
+    sessionBumpStatement(env.DB, roomId, now),
   ]);
 
   const insertResult = insertRes && insertRes.results && insertRes.results[0] ? insertRes.results[0] : null;

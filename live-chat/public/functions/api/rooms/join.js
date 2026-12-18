@@ -8,6 +8,7 @@ import {
   readJsonBody,
 } from '../../../lib/http.js';
 import { MAX_AI_STREAK } from '../../../lib/rules.js';
+import { computeSessionForRoom } from '../../../lib/session.js';
 
 export async function onRequestOptions() {
   return optionsResponse();
@@ -42,7 +43,8 @@ export async function onRequestPost(context) {
   }
 
   const room = await env.DB.prepare(
-    `SELECT id, name, invite_code, ai_streak, created_at
+    `SELECT id, name, invite_code, created_by, ai_streak,
+            session_start, session_end, session_ended_at, session_hard_stop, session_effective_end, created_at
      FROM rooms
      WHERE LOWER(invite_code) = ?`
   )
@@ -64,13 +66,17 @@ export async function onRequestPost(context) {
     ).bind(consentVersion, now, human.id),
   ]);
 
+  const session = await computeSessionForRoom(env.DB, room, now);
+
   return jsonResponse({
     room: {
       id: room.id,
       name: room.name,
       invite_code: room.invite_code,
+      created_by: room.created_by ?? null,
       ai_streak: room.ai_streak,
       ai_streak_limit: MAX_AI_STREAK,
+      session,
       created_at: room.created_at,
     },
   });

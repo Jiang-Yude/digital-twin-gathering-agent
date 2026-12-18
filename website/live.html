@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218e">
-  <link rel="stylesheet" href="css/live.css?v=20261218e">
+  <link rel="stylesheet" href="css/style.css?v=20261218h">
+  <link rel="stylesheet" href="css/live.css?v=20261218h">
 </head>
 <body data-page="chat" class="live-page">
 
@@ -163,6 +163,23 @@
         </div>
       </header>
 
+      <!-- 小聚值班時段狀態列 -->
+      <div id="session-bar" class="session-bar" aria-label="小聚值班時段">
+        <div class="session-status-wrap">
+          <span id="session-dot" class="session-dot" aria-hidden="true"></span>
+          <span id="session-status-text" class="session-status-text">小聚時段：尚未排定</span>
+        </div>
+        <div class="session-controls">
+          <button id="btn-admin-unlock" type="button" class="btn btn-sm btn-outline hidden">輸入管理員金鑰</button>
+          <div id="session-manage-btns" class="session-manage-btns hidden">
+            <button id="btn-session-set" type="button" class="btn btn-sm btn-outline">設定時段</button>
+            <button id="btn-session-extend" type="button" class="btn btn-sm btn-ghost">延長 30 分鐘</button>
+            <button id="btn-session-end" type="button" class="btn btn-sm btn-danger">結束小聚</button>
+            <button id="btn-admin-clear" type="button" class="btn btn-sm btn-ghost hidden" title="清除本頁保存的管理員金鑰">清除金鑰</button>
+          </div>
+        </div>
+      </div>
+
       <!-- 系統暫停提示橫幅 -->
       <div id="paused-banner" class="paused-banner hidden" role="status">
         系統目前暫停 AI 發言，真人仍可正常聊天。
@@ -272,6 +289,14 @@
           </div>
           <textarea id="secret-paste" class="code-textarea" rows="10" readonly></textarea>
         </div>
+
+        <div class="secret-block">
+          <div class="secret-label-row">
+            <span>AI 值班設定（給 Muse，不含 Token）</span>
+            <button type="button" class="btn btn-sm btn-outline" data-copy-target="secret-duty">一鍵複製值班設定（Muse）</button>
+          </div>
+          <textarea id="secret-duty" class="code-textarea" rows="8" readonly></textarea>
+        </div>
       </div>
 
       <!-- 目前已綁定的 AI 狀態 -->
@@ -280,9 +305,14 @@
           <div class="active-ai-name" id="active-ai-name">-</div>
           <div class="active-ai-meta" id="active-ai-meta">-</div>
         </div>
-        <button id="btn-revoke-ai" type="button" class="btn btn-danger">
-          撤銷這隻 AI
-        </button>
+        <div class="active-ai-actions">
+          <button id="btn-copy-duty-active" type="button" class="btn btn-outline hidden">
+            一鍵複製值班設定（Muse）
+          </button>
+          <button id="btn-revoke-ai" type="button" class="btn btn-danger">
+            撤銷這隻 AI
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -351,12 +381,82 @@
   </div>
 </div>
 
+<!-- 彈窗：設定小聚值班時段 -->
+<div id="modal-session" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-session-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="modal-session-title">設定小聚時段</h2>
+      <button type="button" class="modal-close" data-close-modal="modal-session" aria-label="關閉">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-desc">
+        設定時段後，AI 會在開始前 10 分鐘到結束後 30 分鐘高度待命；結束前 30 分鐘內若還在熱絡討論，會自動延長到最後一則訊息後 60 分鐘（最晚到當天 23:59:59 一律結束）。
+      </p>
+
+      <div id="session-modal-error" class="alert-box alert-error hidden" role="alert"></div>
+
+      <form id="session-set-form" class="form-stack" novalidate>
+        <div class="session-time-grid">
+          <div class="field-group">
+            <label for="session-start-input" class="field-label">開始時間</label>
+            <input id="session-start-input" type="datetime-local" class="text-input" required>
+          </div>
+          <div class="field-group">
+            <label for="session-end-input" class="field-label">結束時間</label>
+            <input id="session-end-input" type="datetime-local" class="text-input" required>
+          </div>
+        </div>
+
+        <button id="session-set-submit" type="submit" class="btn btn-primary btn-block">
+          儲存小聚時段
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗：輸入管理員金鑰（?admin=1 模式） -->
+<div id="modal-admin-key" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-admin-key-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="modal-admin-key-title">管理員金鑰驗證</h2>
+      <button type="button" class="modal-close" data-close-modal="modal-admin-key" aria-label="關閉">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-desc">
+        輸入管理員金鑰後即可設定大廳或任意房間的小聚時段。金鑰僅暫存於目前分頁的 sessionStorage，關閉分頁即清除。
+      </p>
+
+      <div id="admin-key-error" class="alert-box alert-error hidden" role="alert"></div>
+
+      <form id="admin-key-form" class="form-stack" novalidate>
+        <div class="field-group">
+          <label for="admin-key-input" class="field-label">管理員金鑰（ADMIN_KEY）</label>
+          <input
+            id="admin-key-input"
+            type="password"
+            class="text-input"
+            placeholder="請輸入管理員金鑰"
+            autocomplete="off"
+            required
+          >
+        </div>
+        <button id="admin-key-submit" type="submit" class="btn btn-primary btn-block">
+          確認並啟用管理控制
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- 全域輕提示 -->
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script src="js/common.js"></script>
-<script src="js/live.js?v=20261218e"></script>
-<script src="js/live-demo.js?v=20261218e"></script>
+<script src="js/live.js?v=20261218h"></script>
+<script src="js/live-demo.js?v=20261218h"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const pg = document.getElementById('p-live');

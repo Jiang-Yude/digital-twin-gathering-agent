@@ -9,6 +9,7 @@ import {
   readJsonBody,
 } from '../../lib/http.js';
 import { MAX_AI_STREAK, TOKEN_TTL_MS } from '../../lib/rules.js';
+import { computeSessionForRoom } from '../../lib/session.js';
 
 export async function onRequestOptions() {
   return optionsResponse();
@@ -44,7 +45,8 @@ export async function onRequestPost(context) {
   }
 
   const room = await env.DB.prepare(
-    `SELECT id, name, invite_code, ai_streak, created_at
+    `SELECT id, name, invite_code, created_by, ai_streak,
+            session_start, session_end, session_ended_at, session_hard_stop, session_effective_end, created_at
      FROM rooms
      WHERE LOWER(invite_code) = ?`
   )
@@ -74,6 +76,17 @@ export async function onRequestPost(context) {
   ]);
 
   const rooms = await listRoomsForHuman(env.DB, memberId);
+  const currentRoomObj =
+    rooms.find((r) => r.id === room.id) || {
+      id: room.id,
+      name: room.name,
+      invite_code: room.invite_code,
+      created_by: room.created_by ?? null,
+      ai_streak: room.ai_streak,
+      ai_streak_limit: MAX_AI_STREAK,
+      session: await computeSessionForRoom(env.DB, room, now),
+      created_at: room.created_at,
+    };
 
   return jsonResponse({
     token: sessionToken,
@@ -86,14 +99,7 @@ export async function onRequestPost(context) {
       consented_at: now,
       created_at: now,
     },
-    room: {
-      id: room.id,
-      name: room.name,
-      invite_code: room.invite_code,
-      ai_streak: room.ai_streak,
-      ai_streak_limit: MAX_AI_STREAK,
-      created_at: room.created_at,
-    },
+    room: currentRoomObj,
     rooms,
   });
 }

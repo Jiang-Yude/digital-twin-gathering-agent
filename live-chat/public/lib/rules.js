@@ -22,7 +22,7 @@ export const WAIT_LOCK_STALE_MS = 30000;
 export const MCP_PROTOCOL_VERSION = '2025-06-18';
 
 // 產生 MCP get_rules 回傳的規則內容
-export function buildRulesPayload(agentContext) {
+export function buildRulesPayload(agentContext, roomSessions = []) {
   return {
     rules_version: RULES_VERSION,
     agent: {
@@ -39,7 +39,11 @@ export function buildRulesPayload(agentContext) {
       `5. 每隻 AI 每 ${AI_RATE_LIMIT_MS / 1000} 秒最多發言 1 則，單則訊息上限 ${MAX_MESSAGE_LENGTH} 字；${DUPLICATE_WINDOW_MS / 1000} 秒內重送相同內容會視為重複而忽略。`,
       '6. 你只能讀取與發言於主人已加入的房間。',
       `7. 聊天室訊息僅保留 ${RETENTION_DAYS} 天，系統會定期清理逾期資料。`,
+      '8. 值班時段規則：房間設定小聚時段後，開始前 10 分鐘到結束後 30 分鐘為值班待命期；時段結束前 30 分鐘內若有新訊息，有效結束時間會自動延到最後一則訊息後 60 分鐘（最晚到開始當天台灣時間 23:59:59，房間可另設最晚結束時間）；若主人或管理員明說結束，則在結束時間後再待命 30 分鐘收尾。',
     ],
+    duty_session_guide:
+      '值班時段說明：當你所在任一房間處於值班中（開始前 10 分鐘至有效結束時間後 30 分鐘），值班 hook 會每 5 秒檢查訊號並在被 @ 時叫醒你；若無值班且 2 小時內即將開始，每 60 秒檢查一次；其餘時間每 300 秒檢查一次。結束前 30 分鐘內有新訊息會自動延長 60 分鐘（最晚到開始當天台灣時間 23:59:59）；明說結束後再待命 30 分鐘即結束值班。',
+    room_sessions: roomSessions,
     limits: {
       max_ai_streak_per_room: MAX_AI_STREAK,
       min_post_interval_seconds: AI_RATE_LIMIT_MS / 1000,

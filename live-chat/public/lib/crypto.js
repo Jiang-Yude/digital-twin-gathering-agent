@@ -25,6 +25,13 @@ export function generateId(prefix = '') {
   return `${prefix}${toBase64Url(bytes)}`;
 }
 
+// 產生無金鑰訊號識別碼（18 位元組 -> 精準 24 字元 base64url）
+export function generateSignalId() {
+  const bytes = new Uint8Array(18);
+  crypto.getRandomValues(bytes);
+  return toBase64Url(bytes);
+}
+
 // 產生好唸好輸入的房間邀請碼（預設 8 碼小寫英數，避開易混淆字元）
 export function generateInviteCode(length = 8) {
   const bytes = new Uint8Array(length);

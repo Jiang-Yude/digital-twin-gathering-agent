@@ -2,13 +2,18 @@
 -- 所有時間欄位皆以 Unix 毫秒時間戳（INTEGER）儲存
 -- 所有 token 皆只存 SHA-256 雜湊值，不存明碼
 
--- 房間表：含 AI 連續發言計數（ai_streak）與邀請碼（invite_code）
+-- 房間表：含 AI 連續發言計數（ai_streak）、邀請碼（invite_code）與小聚時段欄位
 CREATE TABLE IF NOT EXISTS rooms (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   invite_code TEXT NOT NULL UNIQUE,
   created_by TEXT,
   ai_streak INTEGER NOT NULL DEFAULT 0,
+  session_start INTEGER,
+  session_end INTEGER,
+  session_ended_at INTEGER,
+  session_hard_stop INTEGER,
+  session_effective_end INTEGER,
   created_at INTEGER NOT NULL
 );
 
@@ -41,11 +46,12 @@ CREATE TABLE IF NOT EXISTS room_members (
 
 CREATE INDEX IF NOT EXISTS idx_room_members_member_id ON room_members(member_id);
 
--- AI 入場券表：只存 SHA-256 雜湊，含 30 天到期時間、撤銷時間、限速與長輪詢鎖
+-- AI 入場券表：只存 SHA-256 雜湊，含 30 天到期時間、撤銷時間、限速、長輪詢鎖與無金鑰訊號識別碼
 CREATE TABLE IF NOT EXISTS agent_tokens (
   token_hash TEXT PRIMARY KEY,
   member_id TEXT NOT NULL,
   owner_id TEXT NOT NULL,
+  signal_id TEXT,
   revoked INTEGER NOT NULL DEFAULT 0,
   revoked_at INTEGER,
   expires_at INTEGER NOT NULL,
@@ -58,6 +64,9 @@ CREATE TABLE IF NOT EXISTS agent_tokens (
 
 CREATE INDEX IF NOT EXISTS idx_agent_tokens_owner_id ON agent_tokens(owner_id);
 CREATE INDEX IF NOT EXISTS idx_agent_tokens_member_id ON agent_tokens(member_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_agent_tokens_signal_id
+  ON agent_tokens(signal_id)
+  WHERE signal_id IS NOT NULL;
 -- 每位真人同一時間僅能持有 1 張未撤銷的 AI 入場券（防止並發重複核發）
 CREATE UNIQUE INDEX IF NOT EXISTS idx_one_active_agent
   ON agent_tokens(owner_id)

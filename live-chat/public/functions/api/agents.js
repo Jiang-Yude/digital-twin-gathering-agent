@@ -1,6 +1,6 @@
 // GET /api/agents 與 POST /api/agents - 查詢與建立自己的 AI（每位真人最多 1 隻）
 
-import { generateId, generateToken, sha256Hex } from '../../lib/crypto.js';
+import { generateId, generateSignalId, generateToken, sha256Hex } from '../../lib/crypto.js';
 import {
   authenticateHuman,
   listActiveAgentsForOwner,
@@ -33,6 +33,9 @@ export async function onRequestGet(context) {
     agents: agents.map((a) => ({
       ...a,
       mcp_url: mcpUrl,
+      signal_url: a.signal_id
+        ? new URL(`/api/signal/${a.signal_id}`, request.url).toString()
+        : null,
     })),
   });
 }
@@ -81,6 +84,7 @@ export async function onRequestPost(context) {
   const agentId = generateId('ai_');
   const rawToken = generateToken('tk_');
   const tokenHash = await sha256Hex(rawToken);
+  const signalId = generateSignalId();
   const expiresAt = now + TOKEN_TTL_MS;
 
   try {
@@ -92,9 +96,9 @@ export async function onRequestPost(context) {
       ).bind(agentId, human.room_id, name, human.id, now),
       env.DB.prepare(
         `INSERT INTO agent_tokens
-           (token_hash, member_id, owner_id, revoked, revoked_at, expires_at, last_post_at, last_mention_id, waiting_id, waiting_since, created_at)
-         VALUES (?, ?, ?, 0, NULL, ?, NULL, 0, NULL, NULL, ?)`
-      ).bind(tokenHash, agentId, human.id, expiresAt, now),
+           (token_hash, member_id, owner_id, signal_id, revoked, revoked_at, expires_at, last_post_at, last_mention_id, waiting_id, waiting_since, created_at)
+         VALUES (?, ?, ?, ?, 0, NULL, ?, NULL, 0, NULL, NULL, ?)`
+      ).bind(tokenHash, agentId, human.id, signalId, expiresAt, now),
     ]);
   } catch (err) {
     // 並發撞到唯一部分索引 idx_one_active_agent 時回傳 409（batch 會整批回滾）
@@ -112,6 +116,7 @@ export async function onRequestPost(context) {
   }
 
   const mcpUrl = new URL('/mcp', request.url).toString();
+  const signalUrl = new URL(`/api/signal/${signalId}`, request.url).toString();
   const pasteInstruction = buildPasteInstruction({
     agentName: name,
     ownerNickname: human.nickname,
@@ -127,11 +132,15 @@ export async function onRequestPost(context) {
       name,
       owner_id: human.id,
       owner_nickname: human.nickname,
+      signal_id: signalId,
+      signal_url: signalUrl,
       created_at: now,
       expires_at: expiresAt,
     },
     token: rawToken,
     mcp_url: mcpUrl,
+    signal_id: signalId,
+    signal_url: signalUrl,
     paste_instruction: pasteInstruction,
   };
   if (isQueryKeyAllowed(env)) {

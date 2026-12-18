@@ -8,6 +8,7 @@ import {
   MAX_AI_STREAK,
   RETENTION_MS,
 } from './rules.js';
+import { computeRoomSession, computeSessionsForRooms } from './session.js';
 
 // 計算字元數（正確處理中文字與 emoji）
 export function countChars(str) {
@@ -91,11 +92,13 @@ export async function isMemberInRoom(db, humanId, roomId) {
   return Boolean(row);
 }
 
-// 列出真人（或 AI 的主人）已加入的所有房間
+// 列出真人（或 AI 的主人）已加入的所有房間（含建立者與小聚時段狀態）
 export async function listRoomsForHuman(db, humanId) {
+  const now = Date.now();
   const result = await db
     .prepare(
-      `SELECT r.id, r.name, r.invite_code, r.ai_streak, r.created_at
+      `SELECT r.id, r.name, r.invite_code, r.created_by, r.ai_streak,
+              r.session_start, r.session_end, r.session_ended_at, r.session_hard_stop, r.session_effective_end, r.created_at
        FROM rooms r
        INNER JOIN room_members rm ON rm.room_id = r.id
        WHERE rm.member_id = ?
@@ -103,12 +106,16 @@ export async function listRoomsForHuman(db, humanId) {
     )
     .bind(humanId)
     .all();
-  return (result.results || []).map((r) => ({
+  const rows = result.results || [];
+  const sessions = await computeSessionsForRooms(db, rows, now);
+  return rows.map((r) => ({
     id: r.id,
     name: r.name,
     invite_code: r.invite_code,
+    created_by: r.created_by ?? null,
     ai_streak: r.ai_streak,
     ai_streak_limit: MAX_AI_STREAK,
+    session: sessions.get(r.id) || computeRoomSession(r, [], now),
     created_at: r.created_at,
   }));
 }
@@ -315,7 +322,8 @@ export async function listActiveAgentsForOwner(db, ownerId) {
          a.nickname AS name,
          a.owner_id,
          a.created_at,
-         t.expires_at
+         t.expires_at,
+         t.signal_id
        FROM members a
        INNER JOIN agent_tokens t ON t.member_id = a.id
        WHERE a.owner_id = ?

@@ -39,6 +39,9 @@ export async function onRequestGet(context) {
     agents: agents.map((a) => ({
       ...a,
       mcp_url: mcpUrl,
+      signal_url: a.signal_id
+        ? new URL(`/api/signal/${a.signal_id}`, request.url).toString()
+        : null,
     })),
   });
 }
