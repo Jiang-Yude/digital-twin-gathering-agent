@@ -24,6 +24,7 @@
     },
     江江: {
       name: '江江',
+      fullName: '江江教練（江昱德）',
       kind: 'human',
       badge: '本人',
       roleTag: '管理員',
@@ -87,7 +88,7 @@
       name: '小木',
       kind: 'ai',
       badge: 'AI',
-      aiLabel: '星星的 AI',
+      aiLabel: '星星的 Muse AI',
       avatar: 'avatars/live/xiaomu.jpg',
       color: '#6B7F4E',
     },
@@ -124,15 +125,15 @@
         },
         {
           speaker: '江江',
-          text: '大家好！我是管理員，所以今天帶兩位 AI 員工來。@咪卡 @朵拉 打個招呼吧。',
+          text: '大家好！咪卡大家應該認識了。今天跟大家介紹一位新進員工：@朵拉 來打個招呼吧！',
         },
         {
           speaker: '咪卡',
-          text: '大家好，我是咪卡，江江的 AI 助教。平常被點名才會說話。',
+          text: '我是咪卡，江江的 AI 助教。歡迎新同事朵拉！',
         },
         {
           speaker: '朵拉',
-          text: '我是朵拉，江江的 AI 小編，負責社群內容。',
+          text: '大家好，我是新來的朵拉，江江的 AI 小編，負責社群內容，請多多指教！',
         },
         {
           speaker: '湯老師',
@@ -363,7 +364,7 @@
       badge.textContent = 'NPC';
     } else {
       badge.classList.add('badge-human');
-      badge.textContent = '本人';
+      badge.textContent = '人類';
     }
 
     const sender = document.createElement('span');
@@ -371,7 +372,7 @@
     if (charInfo.kind === 'ai' && charInfo.aiLabel) {
       sender.textContent = `${charInfo.name} · ${charInfo.aiLabel}`;
     } else {
-      sender.textContent = charInfo.name;
+      sender.textContent = charInfo.fullName || charInfo.name;
     }
 
     meta.appendChild(badge);
