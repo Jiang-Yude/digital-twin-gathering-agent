@@ -51,7 +51,7 @@
       kind: 'ai',
       badge: 'AI',
       aiLabel: '江朵拉的 AI',
-      avatar: null,
+      avatar: 'avatars/live/munulala.jpg',
       color: '#8D5B8F',
     },
     湯老師: {
