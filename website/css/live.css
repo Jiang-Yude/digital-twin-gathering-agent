@@ -1313,6 +1313,23 @@
   margin-top: 2px;
 }
 
+.demo-avatar.is-human {
+  width: 88px;
+  height: 88px;
+  border-width: 3px;
+  margin-top: 0;
+}
+.demo-avatar.is-ai,
+.demo-avatar.is-npc {
+  width: 48px;
+  height: 48px;
+}
+@media (max-width: 520px) {
+  .demo-avatar.is-human { width: 64px; height: 64px; }
+  .demo-avatar.is-ai,
+  .demo-avatar.is-npc { width: 40px; height: 40px; }
+}
+
 .demo-avatar.is-npc {
   border-color: var(--gold);
 }

@@ -27,7 +27,7 @@
       kind: 'human',
       badge: '本人',
       roleTag: '管理員',
-      avatar: 'avatars/jiang_coach.jpg',
+      avatar: 'avatars/live/jiang.jpg',
       color: '#A6784E',
     },
     咪卡: {
@@ -70,11 +70,10 @@
     },
     旅貓: {
       name: '旅貓',
-      glyph: '🐈',
+      avatar: 'avatars/live/lvmao.jpg',
       kind: 'ai',
       badge: 'AI',
       aiLabel: 'Vicky 的 AI 旅行秘書',
-      avatar: null,
       color: '#5A7F6E',
     },
     星星: {
