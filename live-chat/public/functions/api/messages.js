@@ -46,7 +46,7 @@ export async function onRequestGet(context) {
 
   const [room, paused, members, messages] = await Promise.all([
     env.DB.prepare(
-      `SELECT id, name, invite_code, created_by, ai_streak,
+      `SELECT id, name, invite_code, created_by, max_humans, ai_streak,
               session_start, session_end, session_ended_at, session_hard_stop, session_effective_end, created_at
        FROM rooms
        WHERE id = ?`
@@ -63,6 +63,7 @@ export async function onRequestGet(context) {
   }
 
   const session = await computeSessionForRoom(env.DB, room);
+  const humanCount = members.filter((m) => m.kind === 'human').length;
 
   return jsonResponse({
     room: {
@@ -70,6 +71,9 @@ export async function onRequestGet(context) {
       name: room.name,
       invite_code: room.invite_code,
       created_by: room.created_by ?? null,
+      is_host: Boolean(room.created_by && room.created_by === human.id),
+      max_humans: room.max_humans != null ? Number(room.max_humans) : null,
+      human_count: humanCount,
       ai_streak: room.ai_streak,
       ai_streak_limit: MAX_AI_STREAK,
       session,
@@ -251,6 +255,7 @@ export async function onRequestPost(context) {
         member_id: human.id,
         sender_name: human.nickname,
         sender_kind: 'human',
+        sender_role: human.role === 'admin' ? 'admin' : null,
         owner_id: null,
         owner_name: null,
         text,

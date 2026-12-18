@@ -1,6 +1,6 @@
 // POST /api/rooms/join - 已登入真人以邀請碼加入其他小群（其 AI 會自動同步獲得該房權限）
 
-import { authenticateHuman } from '../../../lib/chat.js';
+import { authenticateHuman, countRoomHumans, isMemberInRoom } from '../../../lib/chat.js';
 import {
   errorResponse,
   jsonResponse,
@@ -43,7 +43,7 @@ export async function onRequestPost(context) {
   }
 
   const room = await env.DB.prepare(
-    `SELECT id, name, invite_code, created_by, ai_streak,
+    `SELECT id, name, invite_code, created_by, max_humans, ai_streak,
             session_start, session_end, session_ended_at, session_hard_stop, session_effective_end, created_at
      FROM rooms
      WHERE LOWER(invite_code) = ?`
@@ -56,17 +56,64 @@ export async function onRequestPost(context) {
   }
 
   const now = Date.now();
-  await env.DB.batch([
-    env.DB.prepare(
-      `INSERT OR IGNORE INTO room_members (room_id, member_id, joined_at)
-       VALUES (?, ?, ?)`
-    ).bind(room.id, human.id, now),
-    env.DB.prepare(
-      `UPDATE members SET consent_version = ?, consented_at = ? WHERE id = ?`
-    ).bind(consentVersion, now, human.id),
-  ]);
+  const isAdmin = human.role === 'admin';
+  const isHost = Boolean(room.created_by && room.created_by === human.id);
+  const alreadyInRoom = await isMemberInRoom(env.DB, human.id, room.id);
+  const isExempt = isAdmin || isHost || alreadyInRoom || room.max_humans == null;
 
-  const session = await computeSessionForRoom(env.DB, room, now);
+  if (isExempt) {
+    await env.DB.batch([
+      env.DB.prepare(
+        `INSERT OR IGNORE INTO room_members (room_id, member_id, joined_at)
+         VALUES (?, ?, ?)`
+      ).bind(room.id, human.id, now),
+      env.DB.prepare(
+        `UPDATE members SET consent_version = ?, consented_at = ? WHERE id = ?`
+      ).bind(consentVersion, now, human.id),
+    ]);
+  } else {
+    const joinRes = await env.DB.prepare(
+      `INSERT OR IGNORE INTO room_members (room_id, member_id, joined_at)
+       SELECT r.id, ?, ?
+       FROM rooms r
+       WHERE r.id = ?
+         AND (
+           r.max_humans IS NULL
+           OR EXISTS (SELECT 1 FROM room_members WHERE room_id = r.id AND member_id = ?)
+           OR (
+             SELECT COUNT(*)
+             FROM room_members rm2
+             INNER JOIN members m2 ON m2.id = rm2.member_id AND m2.kind = 'human'
+             WHERE rm2.room_id = r.id
+           ) < r.max_humans
+         )
+       RETURNING room_id`
+    )
+      .bind(human.id, now, room.id, human.id)
+      .first();
+
+    if (!joinRes) {
+      const nowInRoom = await isMemberInRoom(env.DB, human.id, room.id);
+      if (!nowInRoom) {
+        return errorResponse(
+          `這個小群已滿（上限 ${room.max_humans} 人）`,
+          409,
+          'ROOM_FULL'
+        );
+      }
+    }
+
+    await env.DB.prepare(
+      `UPDATE members SET consent_version = ?, consented_at = ? WHERE id = ?`
+    )
+      .bind(consentVersion, now, human.id)
+      .run();
+  }
+
+  const [session, humanCount] = await Promise.all([
+    computeSessionForRoom(env.DB, room, now),
+    countRoomHumans(env.DB, room.id),
+  ]);
 
   return jsonResponse({
     room: {
@@ -74,6 +121,9 @@ export async function onRequestPost(context) {
       name: room.name,
       invite_code: room.invite_code,
       created_by: room.created_by ?? null,
+      is_host: isHost,
+      max_humans: room.max_humans != null ? Number(room.max_humans) : null,
+      human_count: humanCount,
       ai_streak: room.ai_streak,
       ai_streak_limit: MAX_AI_STREAK,
       session,

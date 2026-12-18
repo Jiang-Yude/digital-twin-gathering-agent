@@ -387,7 +387,7 @@ async function handleListRooms(id, db, agent) {
       .bind(agent.tokenHash, now),
     db
       .prepare(
-        `SELECT r.id, r.name, r.ai_streak, r.session_start, r.session_end, r.session_ended_at, r.session_hard_stop, r.session_effective_end, r.created_at
+        `SELECT r.id, r.name, r.max_humans, r.ai_streak, r.session_start, r.session_end, r.session_ended_at, r.session_hard_stop, r.session_effective_end, r.created_at
          FROM agent_tokens t
          INNER JOIN room_members rm ON rm.member_id = t.owner_id
          INNER JOIN rooms r ON r.id = rm.room_id
@@ -418,6 +418,7 @@ async function handleListRooms(id, db, agent) {
     rooms: rooms.map((r) => ({
       id: r.id,
       name: r.name,
+      max_humans: r.max_humans != null ? Number(r.max_humans) : null,
       ai_streak: r.ai_streak,
       ai_streak_limit: MAX_AI_STREAK,
       session: toMcpSessionPayload(sessionsMap.get(r.id) || computeRoomSession(r, [], now)),

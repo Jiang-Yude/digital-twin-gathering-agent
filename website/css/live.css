@@ -366,6 +366,7 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex-wrap: wrap;
 }
 
 .live-page .session-dot {
@@ -1560,3 +1561,108 @@
 .live-page .badge-indie { background: rgba(78,127,168,0.22); color: #9cc6ea; border: 1px solid #6fa3cf; }
 .demo-avatar.is-indie { width: 112px; height: 112px; border: 3px dashed #6fa3cf; }
 @media (max-width:520px){ .demo-avatar.is-indie { width:76px; height:76px; } }
+
+/* ── Google 登入區與訪客分隔線 ── */
+.live-page .google-auth-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.live-page .google-auth-label {
+  color: var(--parchment);
+  font-size: calc(15px * var(--live-font-scale, 1));
+  text-align: center;
+}
+
+.live-page .google-signin-btn {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.live-page .auth-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--textMuted);
+  font-size: calc(14px * var(--live-font-scale, 1));
+  margin-top: 4px;
+}
+
+.live-page .auth-divider::before,
+.live-page .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--borderLight);
+}
+
+.live-page .google-ready-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+/* ── 房間人數上限標籤 ── */
+.live-page .capacity-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: calc(13px * var(--live-font-scale, 1));
+  color: var(--copper);
+  background: rgba(196, 149, 106, 0.14);
+  border: 1px solid rgba(196, 149, 106, 0.42);
+  white-space: nowrap;
+}
+
+.live-page .capacity-pill.is-full {
+  color: #F6C2BB;
+  background: rgba(217, 107, 94, 0.16);
+  border-color: var(--live-danger);
+}
+
+/* ── 管理員／桌長小標（訊息標頭與成員列表） ── */
+.live-page .badge-admin {
+  background: rgba(217, 107, 94, 0.22);
+  color: #F6C2BB;
+  border: 1px solid var(--live-danger);
+}
+
+.live-page .badge-host {
+  background: rgba(212, 168, 67, 0.2);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.live-page .member-chip .role-pill {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: calc(11px * var(--live-font-scale, 1));
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.live-page .member-chip .role-pill.role-admin {
+  background: rgba(217, 107, 94, 0.22);
+  color: #F6C2BB;
+  border: 1px solid var(--live-danger);
+}
+
+.live-page .member-chip .role-pill.role-host {
+  background: rgba(212, 168, 67, 0.2);
+  color: var(--gold);
+  border: 1px solid rgba(212, 168, 67, 0.65);
+}
+
+/* 人數上限（桌長、小組長）江江 2026-12-19 說之後再做：先藏按鈕，後端功能保留 */
+#btn-room-settings { display: none !important; }

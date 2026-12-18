@@ -23,8 +23,11 @@ export const CHECK_ACTIVE_SECS = 5;
 export const CHECK_UPCOMING_SECS = 60;
 export const CHECK_IDLE_SECS = 300;
 
-// 常數時間比對管理員金鑰（env.ADMIN_KEY 未設定時一律拒絕）
-export function isAdminRequest(request, env) {
+// 檢查是否為管理員：登入者 role === 'admin' 或提供正確的 X-Admin-Key（常數時間比對，env.ADMIN_KEY 未設定時不以金鑰放行）
+export function isAdminRequest(request, env, human = null) {
+  if (human && human.kind === 'human' && human.role === 'admin') {
+    return true;
+  }
   const expected = env && typeof env.ADMIN_KEY === 'string' ? env.ADMIN_KEY : '';
   if (!expected) return false;
   const provided = request.headers.get('X-Admin-Key') || '';

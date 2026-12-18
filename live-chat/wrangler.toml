@@ -9,3 +9,7 @@ compatibility_date = "2026-09-01"
 binding = "DB"
 database_name = "twin-village-live-chat"
 database_id = "70c26a05-6cf8-4898-843b-a3cc0932f6c3"
+
+# Google 登入用戶端 ID（公開值，與官網會員共用 jiangyude-com 專案那組）；管理員名單 ADMIN_EMAILS 與 ADMIN_KEY 是 Pages secret，不寫在這裡
+[vars]
+GOOGLE_CLIENT_ID = "224464919360-b3ks6fq2bq9l0lp99qdpo0844g50b5k5.apps.googleusercontent.com"

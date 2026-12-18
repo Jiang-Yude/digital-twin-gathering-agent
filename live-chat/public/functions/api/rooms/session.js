@@ -1,5 +1,5 @@
 // POST /api/rooms/session - 設定、延長或結束房間的小聚值班時段
-// 權限：一般房間建立者（rooms.created_by）或管理員可操作；大廳（created_by IS NULL）僅限帶正確 X-Admin-Key 的管理員
+// 權限：一般房間桌長（rooms.created_by）或管理員（role='admin' 或正確 X-Admin-Key）可操作；大廳（created_by IS NULL）僅限管理員
 
 import { authenticateHuman } from '../../../lib/chat.js';
 import {
@@ -62,25 +62,26 @@ export async function onRequestPost(context) {
     return errorResponse('找不到指定房間', 404, 'ROOM_NOT_FOUND');
   }
 
-  const isAdmin = isAdminRequest(request, env);
+  const hasAdminKey = isAdminRequest(request, env);
+  const human = hasAdminKey ? null : await authenticateHuman(env.DB, request);
+  const isAdmin = isAdminRequest(request, env, human);
 
   if (room.created_by === null) {
-    // 大廳（created_by 為 null）只有帶正確 X-Admin-Key 的管理員能設
+    // 大廳（created_by 為 null）只有管理員（role='admin' 或正確 X-Admin-Key）能設
     if (!isAdmin) {
       return errorResponse(
-        '大廳的小聚時段僅限管理員設定（需提供有效的管理員金鑰）',
+        '大廳的小聚時段僅限管理員設定',
         403,
         'ADMIN_REQUIRED'
       );
     }
   } else if (!isAdmin) {
-    const human = await authenticateHuman(env.DB, request);
     if (!human) {
       return errorResponse('尚未登入或連線已過期，請重新進場', 401, 'UNAUTHORIZED');
     }
     if (human.id !== room.created_by) {
       return errorResponse(
-        '只有這個房間的建立者可以調整小聚時段',
+        '只有這個房間的桌長或管理員可以調整小聚時段',
         403,
         'SESSION_FORBIDDEN'
       );

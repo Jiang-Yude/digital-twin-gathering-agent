@@ -33,6 +33,9 @@
     sessionVersion: 0,
     isComposing: false,
     fontScale: 1,
+    googleClientId: null,
+    pendingGoogleCredential: null,
+    pendingGoogleName: '',
   };
 
   // 小工具
@@ -201,6 +204,155 @@
     }
   }
 
+  function isCurrentUserAdmin() {
+    return Boolean(state.member && state.member.role === 'admin');
+  }
+
+  function hasAdminPrivilege() {
+    return isCurrentUserAdmin() || Boolean(isAdminMode && getAdminKey());
+  }
+
+  // 安全解碼 JWT payload（支援 UTF-8 中文名字，僅供前端預填暱稱，正式驗證一律在後端執行）
+  function decodeJwtPayloadUtf8(jwt) {
+    try {
+      const parts = String(jwt || '').split('.');
+      if (parts.length !== 3) return null;
+      const b64url = parts[1];
+      const padded =
+        b64url.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64url.length + 3) % 4);
+      const binary = atob(padded);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const text = new TextDecoder('utf-8').decode(bytes);
+      return JSON.parse(text);
+    } catch {
+      return null;
+    }
+  }
+
+  function clearPendingGoogleAuth({ clearNickname = false } = {}) {
+    const prevGoogleName = state.pendingGoogleName;
+    state.pendingGoogleCredential = null;
+    state.pendingGoogleName = '';
+    const banner = $('google-ready-banner');
+    if (banner) banner.classList.add('hidden');
+    const authSection = $('google-auth-section');
+    if (authSection && state.googleClientId) {
+      authSection.classList.remove('hidden');
+    }
+    const submitBtn = $('join-submit');
+    if (submitBtn) submitBtn.textContent = '進入小聚 →';
+    if (clearNickname) {
+      const nickInput = $('join-nickname');
+      if (nickInput && prevGoogleName && nickInput.value.trim() === prevGoogleName) {
+        nickInput.value = '';
+      }
+    }
+  }
+
+  function handleGoogleCredentialResponse(response) {
+    const credential = response && typeof response.credential === 'string' ? response.credential : '';
+    if (!credential) {
+      showBox($('join-error'), 'Google 登入未取得憑證，請再試一次');
+      return;
+    }
+
+    const payload = decodeJwtPayloadUtf8(credential);
+    const rawName =
+      payload && typeof payload.name === 'string' && payload.name.trim()
+        ? payload.name.trim()
+        : payload && typeof payload.given_name === 'string'
+        ? payload.given_name.trim()
+        : '';
+    const safeName = Array.from(rawName).slice(0, 24).join('').trim();
+
+    state.pendingGoogleCredential = credential;
+    state.pendingGoogleName = safeName;
+
+    const nickInput = $('join-nickname');
+    if (nickInput && !nickInput.value.trim() && safeName) {
+      nickInput.value = safeName;
+    }
+
+    const readyText = $('google-ready-text');
+    if (readyText) {
+      readyText.textContent = safeName
+        ? `已驗證 Google 帳號（${safeName}），可在下方修改暱稱與邀請碼，勾選同意後進場。`
+        : '已驗證 Google 帳號，可在下方設定暱稱與邀請碼，勾選同意後進場。';
+    }
+    const banner = $('google-ready-banner');
+    if (banner) banner.classList.remove('hidden');
+
+    const submitBtn = $('join-submit');
+    if (submitBtn) submitBtn.textContent = '以 Google 身分進入小聚 →';
+    showBox($('join-error'), '');
+  }
+
+  function renderGoogleSignInButton() {
+    if (
+      !state.googleClientId ||
+      !window.google ||
+      !window.google.accounts ||
+      !window.google.accounts.id
+    ) {
+      return;
+    }
+    const container = $('google-signin-btn');
+    const section = $('google-auth-section');
+    if (!container || !section) return;
+
+    window.google.accounts.id.initialize({
+      client_id: state.googleClientId,
+      callback: handleGoogleCredentialResponse,
+    });
+    container.textContent = '';
+    window.google.accounts.id.renderButton(container, {
+      theme: 'filled_black',
+      size: 'large',
+      text: 'signin_with',
+      shape: 'rectangular',
+      locale: 'zh_TW',
+      width: 300,
+    });
+    section.classList.remove('hidden');
+  }
+
+  async function loadGoogleSignInIfEnabled() {
+    if (pageMode === 'screen') return;
+    try {
+      const cfg = await apiRequest('/api/auth/config', {
+        headers: { Authorization: '' },
+      });
+      const clientId =
+        cfg && typeof cfg.google_client_id === 'string' ? cfg.google_client_id.trim() : '';
+      if (!clientId) return;
+      state.googleClientId = clientId;
+
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        renderGoogleSignInButton();
+        return;
+      }
+
+      const existingScript = document.querySelector('script[data-google-gsi="1"]');
+      if (existingScript) {
+        existingScript.addEventListener('load', renderGoogleSignInButton, { once: true });
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.dataset.googleGsi = '1';
+      script.addEventListener('load', renderGoogleSignInButton, { once: true });
+      document.head.appendChild(script);
+    } catch {
+      // 無法取得 Google 設定時維持原本訪客進場流程
+    }
+  }
+
   // 將 AI 名稱轉為 hook id 用的英數片段；若為純中文則以 signal_id 前 6 碼補齊
   function toHookIdSlug(agentName, signalId) {
     const ascii = String(agentName || '')
@@ -326,7 +478,9 @@
     if (options.body !== undefined) {
       headers['Content-Type'] = 'application/json';
     }
-    if (!headers['Authorization'] && state.token) {
+    if (headers['Authorization'] === '') {
+      delete headers['Authorization'];
+    } else if (!headers['Authorization'] && state.token) {
       headers['Authorization'] = `Bearer ${state.token}`;
     }
     let res;
@@ -431,6 +585,32 @@
 
     meta.appendChild(badge);
     meta.appendChild(sender);
+
+    if (!isAi) {
+      const isAdminSender =
+        msg.sender_role === 'admin' ||
+        Boolean(
+          state.members.find((m) => m.id === msg.member_id && m.kind === 'human' && m.role === 'admin')
+        );
+      const isHostSender = Boolean(
+        state.currentRoom &&
+          state.currentRoom.created_by &&
+          msg.member_id === state.currentRoom.created_by
+      );
+      if (isAdminSender) {
+        const adminBadge = document.createElement('span');
+        adminBadge.className = 'msg-badge badge-admin';
+        adminBadge.textContent = '管理員';
+        meta.appendChild(adminBadge);
+      }
+      if (isHostSender) {
+        const hostBadge = document.createElement('span');
+        hostBadge.className = 'msg-badge badge-host';
+        hostBadge.textContent = '桌長';
+        meta.appendChild(hostBadge);
+      }
+    }
+
     meta.appendChild(time);
 
     const body = document.createElement('div');
@@ -514,6 +694,12 @@
 
       state.currentRoom = data.room;
       state.members = data.members || [];
+      if (data.room) {
+        const roomIdx = state.rooms.findIndex((r) => r.id === data.room.id);
+        if (roomIdx !== -1) {
+          state.rooms[roomIdx] = { ...state.rooms[roomIdx], ...data.room };
+        }
+      }
 
       if (pageMode === 'screen') {
         renderScreenMeta(data);
@@ -658,10 +844,12 @@
 
   function canManageCurrentRoomSession(room) {
     if (!room) return false;
-    const isCreator = Boolean(
-      state.member && room.created_by && room.created_by === state.member.id
+    if (isCurrentUserAdmin()) return true;
+    const isHost = Boolean(
+      room.is_host ||
+        (state.member && room.created_by && room.created_by === state.member.id)
     );
-    if (isCreator) return true;
+    if (isHost) return true;
     if (isAdminMode && getAdminKey()) return true;
     return false;
   }
@@ -670,6 +858,7 @@
     const bar = $('session-bar');
     const textEl = $('session-status-text');
     const dotEl = $('session-dot');
+    const capacityEl = $('room-capacity-pill');
     const unlockBtn = $('btn-admin-unlock');
     const manageWrap = $('session-manage-btns');
     const clearBtn = $('btn-admin-clear');
@@ -681,6 +870,25 @@
     const info = formatSessionStatusText(session);
     textEl.textContent = info.text;
 
+    if (capacityEl) {
+      if (room) {
+        const humanCount =
+          typeof room.human_count === 'number'
+            ? room.human_count
+            : state.members.filter((m) => m.kind === 'human').length;
+        if (room.max_humans != null) {
+          capacityEl.textContent = `真人 ${humanCount}/${room.max_humans}`;
+          capacityEl.classList.toggle('is-full', humanCount >= room.max_humans);
+        } else {
+          capacityEl.textContent = `真人 ${humanCount}（不限）`;
+          capacityEl.classList.remove('is-full');
+        }
+        capacityEl.classList.remove('hidden');
+      } else {
+        capacityEl.classList.add('hidden');
+      }
+    }
+
     bar.classList.remove('is-active', 'is-standby', 'is-scheduled', 'is-idle');
     bar.classList.add(info.stateClass);
     if (dotEl) {
@@ -688,17 +896,18 @@
       dotEl.classList.add(info.stateClass);
     }
 
+    const isAdminUser = isCurrentUserAdmin();
     const hasAdminKey = Boolean(getAdminKey());
     const canManage = canManageCurrentRoomSession(room);
 
     if (unlockBtn) {
-      unlockBtn.classList.toggle('hidden', !(isAdminMode && !hasAdminKey));
+      unlockBtn.classList.toggle('hidden', isAdminUser || !(isAdminMode && !hasAdminKey));
     }
     if (manageWrap) {
       manageWrap.classList.toggle('hidden', !canManage);
     }
     if (clearBtn) {
-      clearBtn.classList.toggle('hidden', !(isAdminMode && hasAdminKey));
+      clearBtn.classList.toggle('hidden', isAdminUser || !(isAdminMode && hasAdminKey));
     }
 
     const hasSession = Boolean(session && session.start && session.end);
@@ -748,7 +957,19 @@
       if (m.kind === 'agent') {
         btn.textContent = `🤖 ${m.nickname}（${m.owner_nickname || ''}的 AI）`;
       } else {
-        btn.textContent = m.nickname;
+        btn.appendChild(document.createTextNode(m.nickname));
+        if (m.role === 'admin') {
+          const adminTag = document.createElement('span');
+          adminTag.className = 'role-pill role-admin';
+          adminTag.textContent = '管理員';
+          btn.appendChild(adminTag);
+        }
+        if (state.currentRoom && state.currentRoom.created_by && state.currentRoom.created_by === m.id) {
+          const hostTag = document.createElement('span');
+          hostTag.className = 'role-pill role-host';
+          hostTag.textContent = '桌長';
+          btn.appendChild(hostTag);
+        }
       }
       btn.addEventListener('click', () => insertMention(m.nickname));
       wrap.appendChild(btn);
@@ -824,7 +1045,9 @@
       $('modal-ai').classList.add('hidden');
       $('modal-rooms').classList.add('hidden');
       if ($('modal-session')) $('modal-session').classList.add('hidden');
+      if ($('modal-room-settings')) $('modal-room-settings').classList.add('hidden');
       if ($('modal-admin-key')) $('modal-admin-key').classList.add('hidden');
+      clearPendingGoogleAuth();
       $('view-chat').classList.add('hidden');
       $('view-join').classList.remove('hidden');
       showBox($('join-error'), '登入狀態已過期或不存在，請重新進場。');
@@ -909,6 +1132,41 @@
     $('admin-key-input').focus();
   }
 
+  function openRoomSettingsModal() {
+    if (!state.currentRoom) return;
+    showBox($('room-settings-error'), '');
+    const input = $('room-max-humans-input');
+    const unlimitedWrap = $('room-unlimited-wrap');
+    const unlimitedCheck = $('room-max-humans-unlimited');
+    const canSetUnlimited = hasAdminPrivilege();
+    const currentLimit = state.currentRoom.max_humans;
+
+    if (unlimitedWrap) {
+      unlimitedWrap.classList.toggle('hidden', !canSetUnlimited);
+    }
+    if (unlimitedCheck) {
+      unlimitedCheck.checked = canSetUnlimited && currentLimit == null;
+    }
+    if (input) {
+      input.disabled = Boolean(unlimitedCheck && unlimitedCheck.checked);
+      input.value = currentLimit != null ? String(currentLimit) : '10';
+    }
+    $('modal-room-settings').classList.remove('hidden');
+  }
+
+  async function callRoomSettingsApi(payload) {
+    const headers = {};
+    const adminKey = getAdminKey();
+    if (adminKey) {
+      headers['X-Admin-Key'] = adminKey;
+    }
+    return apiRequest('/api/rooms/settings', {
+      method: 'POST',
+      headers,
+      body: payload,
+    });
+  }
+
   async function callRoomSessionApi(payload) {
     const headers = {};
     const adminKey = getAdminKey();
@@ -940,7 +1198,16 @@
   }
 
   function bindChatEvents() {
-    // 進場表單
+    // 取消待送出的 Google 登入，改回訪客模式
+    const googleCancelBtn = $('btn-google-cancel');
+    if (googleCancelBtn) {
+      googleCancelBtn.addEventListener('click', () => {
+        clearPendingGoogleAuth({ clearNickname: true });
+        showBox($('join-error'), '');
+      });
+    }
+
+    // 進場表單（同時支援 Google 登入與訪客進場）
     $('join-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       showBox($('join-error'), '');
@@ -948,12 +1215,13 @@
       const nickname = $('join-nickname').value.trim();
       const inviteCode = $('join-invite').value.trim();
       const consented = $('join-consent').checked;
+      const isGoogleLogin = Boolean(state.pendingGoogleCredential);
 
-      if (!nickname) {
+      if (!isGoogleLogin && !nickname) {
         showBox($('join-error'), '請輸入你的暱稱');
         return;
       }
-      if (!inviteCode) {
+      if (!isGoogleLogin && !inviteCode) {
         showBox($('join-error'), '請輸入房間邀請碼（大廳為 village）');
         return;
       }
@@ -965,14 +1233,25 @@
       const submitBtn = $('join-submit');
       submitBtn.disabled = true;
       try {
-        const data = await apiRequest('/api/join', {
-          method: 'POST',
-          body: {
-            nickname,
-            invite_code: inviteCode,
-            consent_version: CONSENT_VERSION,
-          },
-        });
+        const data = isGoogleLogin
+          ? await apiRequest('/api/auth/google', {
+              method: 'POST',
+              body: {
+                credential: state.pendingGoogleCredential,
+                nickname: nickname || undefined,
+                invite_code: inviteCode || undefined,
+                consent_version: CONSENT_VERSION,
+              },
+            })
+          : await apiRequest('/api/join', {
+              method: 'POST',
+              body: {
+                nickname,
+                invite_code: inviteCode,
+                consent_version: CONSENT_VERSION,
+              },
+            });
+        clearPendingGoogleAuth();
         state.sessionVersion += 1;
         state.token = data.token;
         state.member = data.member;
@@ -982,6 +1261,9 @@
         saveSession({ force: true });
         enterChatView();
       } catch (err) {
+        if (isGoogleLogin && err && err.status === 401) {
+          clearPendingGoogleAuth();
+        }
         showBox($('join-error'), err.message);
       } finally {
         submitBtn.disabled = false;
@@ -1119,10 +1401,19 @@
         // 即使 session 已過期或網路短暫異常，本機狀態仍已完成清除
       } finally {
         logoutBtn.disabled = false;
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          try {
+            window.google.accounts.id.disableAutoSelect();
+          } catch {
+            // 略過 GIS 狀態清除錯誤
+          }
+        }
+        clearPendingGoogleAuth();
         document.body.classList.remove('live-in-chat');
         $('modal-ai').classList.add('hidden');
         $('modal-rooms').classList.add('hidden');
         if ($('modal-session')) $('modal-session').classList.add('hidden');
+        if ($('modal-room-settings')) $('modal-room-settings').classList.add('hidden');
         if ($('modal-admin-key')) $('modal-admin-key').classList.add('hidden');
         $('view-chat').classList.add('hidden');
         $('view-join').classList.remove('hidden');
@@ -1258,6 +1549,85 @@
         $('modal-admin-key').classList.add('hidden');
         renderSessionBar(state.currentRoom);
         showToast('已啟用管理員時段控制');
+      });
+    }
+
+    // 房間人數上限設定：開啟彈窗與儲存
+    const roomSettingsBtn = $('btn-room-settings');
+    if (roomSettingsBtn) {
+      roomSettingsBtn.addEventListener('click', openRoomSettingsModal);
+    }
+
+    const unlimitedCheck = $('room-max-humans-unlimited');
+    if (unlimitedCheck) {
+      unlimitedCheck.addEventListener('change', () => {
+        const input = $('room-max-humans-input');
+        if (!input) return;
+        input.disabled = unlimitedCheck.checked;
+        if (!unlimitedCheck.checked && !input.value) {
+          input.value = '10';
+        }
+      });
+    }
+
+    const roomSettingsForm = $('room-settings-form');
+    if (roomSettingsForm) {
+      roomSettingsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        showBox($('room-settings-error'), '');
+        if (!state.currentRoomId) return;
+
+        const isUnlimited = Boolean(
+          hasAdminPrivilege() &&
+            $('room-max-humans-unlimited') &&
+            $('room-max-humans-unlimited').checked
+        );
+
+        let maxHumansValue = null;
+        if (!isUnlimited) {
+          const raw = $('room-max-humans-input').value.trim();
+          const num = /^\d+$/.test(raw) ? Number(raw) : NaN;
+          if (!Number.isInteger(num) || num < 2 || num > 200) {
+            showBox($('room-settings-error'), '人數上限須為 2 到 200 之間的整數');
+            return;
+          }
+          maxHumansValue = num;
+        }
+
+        const btn = $('room-settings-submit');
+        btn.disabled = true;
+        try {
+          const data = await callRoomSettingsApi({
+            room_id: state.currentRoomId,
+            max_humans: maxHumansValue,
+          });
+          if (state.currentRoom && state.currentRoom.id === data.room_id) {
+            state.currentRoom.max_humans = data.max_humans;
+            if (typeof data.human_count === 'number') {
+              state.currentRoom.human_count = data.human_count;
+            }
+            const idx = state.rooms.findIndex((r) => r.id === data.room_id);
+            if (idx !== -1) {
+              state.rooms[idx] = {
+                ...state.rooms[idx],
+                max_humans: data.max_humans,
+                human_count: data.human_count,
+              };
+            }
+            renderSessionBar(state.currentRoom);
+          }
+          $('modal-room-settings').classList.add('hidden');
+          showToast(
+            data.max_humans == null
+              ? '已將房間人數上限設為不限'
+              : `已將房間人數上限更新為 ${data.max_humans} 人`
+          );
+          pollOnce(true);
+        } catch (err) {
+          showBox($('room-settings-error'), err.message);
+        } finally {
+          btn.disabled = false;
+        }
       });
     }
 
@@ -1682,6 +2052,7 @@
       bindScreenEvents();
     } else {
       bindChatEvents();
+      loadGoogleSignInIfEnabled();
     }
 
     const urlParams = new URLSearchParams(window.location.search);

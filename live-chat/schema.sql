@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS rooms (
   name TEXT NOT NULL,
   invite_code TEXT NOT NULL UNIQUE,
   created_by TEXT,
+  max_humans INTEGER,
   ai_streak INTEGER NOT NULL DEFAULT 0,
   session_start INTEGER,
   session_end INTEGER,
@@ -24,6 +25,8 @@ CREATE TABLE IF NOT EXISTS members (
   nickname TEXT NOT NULL,
   kind TEXT NOT NULL CHECK (kind IN ('human', 'agent')),
   owner_id TEXT,
+  google_sub TEXT,
+  role TEXT,
   session_hash TEXT UNIQUE,
   session_expires_at INTEGER,
   last_post_at INTEGER,
@@ -34,6 +37,9 @@ CREATE TABLE IF NOT EXISTS members (
 
 CREATE INDEX IF NOT EXISTS idx_members_owner_id ON members(owner_id);
 CREATE INDEX IF NOT EXISTS idx_members_session_hash ON members(session_hash);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_members_google_sub
+  ON members(google_sub)
+  WHERE google_sub IS NOT NULL;
 
 -- 房間成員關聯表：記錄真人加入了哪些房間
 -- 真人的 AI 會自動繼承主人的房間清單（主人看得到哪些房，AI 就能讀哪些房）
@@ -111,6 +117,6 @@ CREATE TABLE IF NOT EXISTS settings (
 INSERT OR IGNORE INTO settings (id, paused, write_count, updated_at)
 VALUES (1, 0, 0, CAST(strftime('%s', 'now') AS INTEGER) * 1000);
 
--- 預設大廳房間，邀請碼為 "village"
-INSERT OR IGNORE INTO rooms (id, name, invite_code, created_by, ai_streak, created_at)
-VALUES ('lobby', '大廳', 'village', NULL, 0, CAST(strftime('%s', 'now') AS INTEGER) * 1000);
+-- 預設大廳房間，邀請碼為 "village"（不限人數）
+INSERT OR IGNORE INTO rooms (id, name, invite_code, created_by, max_humans, ai_streak, created_at)
+VALUES ('lobby', '大廳', 'village', NULL, NULL, 0, CAST(strftime('%s', 'now') AS INTEGER) * 1000);

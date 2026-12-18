@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218h">
-  <link rel="stylesheet" href="css/live.css?v=20261218h">
+  <link rel="stylesheet" href="css/style.css?v=20261218i">
+  <link rel="stylesheet" href="css/live.css?v=20261218i">
 </head>
 <body data-page="chat" class="live-page">
 
@@ -97,7 +97,18 @@
     <!-- 進場畫面（尚未登入時顯示） -->
     <main id="view-join" class="enter-section live-join-card">
       <h2>進入即時聊天室</h2>
-      <p class="live-join-desc">輸入暱稱與邀請碼即可加入大廳或小群，跟現場的真人與 AI 分身一起聊天。</p>
+      <p class="live-join-desc">可用 Google 帳號登入，或輸入暱稱與邀請碼以訪客身分加入大廳或小群。</p>
+
+      <div id="google-auth-section" class="google-auth-section hidden">
+        <div class="google-auth-label">使用 Google 帳號登入（管理員與常用成員推薦）</div>
+        <div id="google-signin-btn" class="google-signin-btn"></div>
+        <div class="auth-divider"><span>或以訪客身分直接進場</span></div>
+      </div>
+
+      <div id="google-ready-banner" class="alert-box alert-success google-ready-banner hidden" role="status">
+        <span id="google-ready-text">已驗證 Google 帳號，可在下方修改暱稱後進場。</span>
+        <button id="btn-google-cancel" type="button" class="btn btn-sm btn-ghost">改用訪客</button>
+      </div>
 
       <form id="join-form" class="form-stack" novalidate>
         <div class="field-group">
@@ -168,10 +179,12 @@
         <div class="session-status-wrap">
           <span id="session-dot" class="session-dot" aria-hidden="true"></span>
           <span id="session-status-text" class="session-status-text">小聚時段：尚未排定</span>
+          <span id="room-capacity-pill" class="capacity-pill hidden" title="房間真人人數與上限（不含 AI）"></span>
         </div>
         <div class="session-controls">
           <button id="btn-admin-unlock" type="button" class="btn btn-sm btn-outline hidden">輸入管理員金鑰</button>
           <div id="session-manage-btns" class="session-manage-btns hidden">
+            <button id="btn-room-settings" type="button" class="btn btn-sm btn-outline">人數上限</button>
             <button id="btn-session-set" type="button" class="btn btn-sm btn-outline">設定時段</button>
             <button id="btn-session-extend" type="button" class="btn btn-sm btn-ghost">延長 30 分鐘</button>
             <button id="btn-session-end" type="button" class="btn btn-sm btn-danger">結束小聚</button>
@@ -347,7 +360,7 @@
             maxlength="32"
             required
           >
-          <div class="field-hint">建立後會產生專屬邀請碼，你的 AI 也會自動跟進這個小群。</div>
+          <div class="field-hint">建立後你會成為這個小群的桌長並取得專屬邀請碼，你的 AI 也會自動跟進。</div>
         </div>
         <button id="room-create-submit" type="submit" class="btn btn-primary btn-block">
           建立小群並取得邀請碼
@@ -416,6 +429,48 @@
   </div>
 </div>
 
+<!-- 彈窗：調整房間人數上限 -->
+<div id="modal-room-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-room-settings-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="modal-room-settings-title">調整房間人數上限</h2>
+      <button type="button" class="modal-close" data-close-modal="modal-room-settings" aria-label="關閉">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-desc">
+        設定這個房間最多可加入的真人人數（範圍 2 到 200 人，不計 AI 分身）。桌長與管理員本人不受上限限制。
+      </p>
+
+      <div id="room-settings-error" class="alert-box alert-error hidden" role="alert"></div>
+
+      <form id="room-settings-form" class="form-stack" novalidate>
+        <div class="field-group">
+          <label for="room-max-humans-input" class="field-label">真人人數上限（2–200）</label>
+          <input
+            id="room-max-humans-input"
+            type="number"
+            min="2"
+            max="200"
+            step="1"
+            class="text-input"
+            placeholder="例如：10"
+          >
+        </div>
+
+        <label id="room-unlimited-wrap" class="consent-box hidden" for="room-max-humans-unlimited">
+          <input id="room-max-humans-unlimited" type="checkbox">
+          <span>不限制人數上限（管理員專屬）</span>
+        </label>
+
+        <button id="room-settings-submit" type="submit" class="btn btn-primary btn-block">
+          儲存人數上限
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- 彈窗：輸入管理員金鑰（?admin=1 模式） -->
 <div id="modal-admin-key" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-admin-key-title">
   <div class="modal-card">
@@ -426,7 +481,7 @@
 
     <div class="modal-body">
       <p class="modal-desc">
-        輸入管理員金鑰後即可設定大廳或任意房間的小聚時段。金鑰僅暫存於目前分頁的 sessionStorage，關閉分頁即清除。
+        輸入管理員金鑰後即可管理大廳或任意房間的小聚時段（管理員用 Google 帳號登入後無須輸入金鑰）。金鑰僅暫存於目前分頁的 sessionStorage，關閉分頁即清除。
       </p>
 
       <div id="admin-key-error" class="alert-box alert-error hidden" role="alert"></div>
@@ -455,8 +510,8 @@
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script src="js/common.js"></script>
-<script src="js/live.js?v=20261218h"></script>
-<script src="js/live-demo.js?v=20261218h"></script>
+<script src="js/live.js?v=20261218i"></script>
+<script src="js/live-demo.js?v=20261218i"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const pg = document.getElementById('p-live');

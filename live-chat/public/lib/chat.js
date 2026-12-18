@@ -32,7 +32,7 @@ export async function authenticateHuman(db, request) {
   const now = Date.now();
   const row = await db
     .prepare(
-      `SELECT id, room_id, nickname, kind, session_hash, consent_version, consented_at, created_at
+      `SELECT id, room_id, nickname, kind, google_sub, role, session_hash, consent_version, consented_at, created_at
        FROM members
        WHERE session_hash = ?
          AND kind = 'human'
@@ -92,13 +92,31 @@ export async function isMemberInRoom(db, humanId, roomId) {
   return Boolean(row);
 }
 
-// 列出真人（或 AI 的主人）已加入的所有房間（含建立者與小聚時段狀態）
+// 計算指定房間目前的真人成員數（不含 AI）
+export async function countRoomHumans(db, roomId) {
+  const row = await db
+    .prepare(
+      `SELECT COUNT(*) AS cnt
+       FROM room_members rm
+       INNER JOIN members m ON m.id = rm.member_id AND m.kind = 'human'
+       WHERE rm.room_id = ?`
+    )
+    .bind(roomId)
+    .first();
+  return Number(row?.cnt || 0);
+}
+
+// 列出真人（或 AI 的主人）已加入的所有房間（含桌長、人數上限、真人數與小聚時段狀態）
 export async function listRoomsForHuman(db, humanId) {
   const now = Date.now();
   const result = await db
     .prepare(
-      `SELECT r.id, r.name, r.invite_code, r.created_by, r.ai_streak,
-              r.session_start, r.session_end, r.session_ended_at, r.session_hard_stop, r.session_effective_end, r.created_at
+      `SELECT r.id, r.name, r.invite_code, r.created_by, r.max_humans, r.ai_streak,
+              r.session_start, r.session_end, r.session_ended_at, r.session_hard_stop, r.session_effective_end, r.created_at,
+              (SELECT COUNT(*)
+               FROM room_members rm2
+               INNER JOIN members m2 ON m2.id = rm2.member_id AND m2.kind = 'human'
+               WHERE rm2.room_id = r.id) AS human_count
        FROM rooms r
        INNER JOIN room_members rm ON rm.room_id = r.id
        WHERE rm.member_id = ?
@@ -113,6 +131,9 @@ export async function listRoomsForHuman(db, humanId) {
     name: r.name,
     invite_code: r.invite_code,
     created_by: r.created_by ?? null,
+    is_host: Boolean(r.created_by && r.created_by === humanId),
+    max_humans: r.max_humans != null ? Number(r.max_humans) : null,
+    human_count: Number(r.human_count || 0),
     ai_streak: r.ai_streak,
     ai_streak_limit: MAX_AI_STREAK,
     session: sessions.get(r.id) || computeRoomSession(r, [], now),
@@ -125,12 +146,12 @@ export async function listRoomMembers(db, roomId) {
   const now = Date.now();
   const result = await db
     .prepare(
-      `SELECT m.id, m.nickname, m.kind, m.owner_id, NULL AS owner_nickname, m.created_at
+      `SELECT m.id, m.nickname, m.kind, m.role, m.owner_id, NULL AS owner_nickname, m.created_at
        FROM room_members rm
        INNER JOIN members m ON m.id = rm.member_id
        WHERE rm.room_id = ? AND m.kind = 'human'
        UNION ALL
-       SELECT a.id, a.nickname, a.kind, a.owner_id, o.nickname AS owner_nickname, a.created_at
+       SELECT a.id, a.nickname, a.kind, NULL AS role, a.owner_id, o.nickname AS owner_nickname, a.created_at
        FROM room_members rm
        INNER JOIN members o ON o.id = rm.member_id AND o.kind = 'human'
        INNER JOIN members a ON a.owner_id = o.id AND a.kind = 'agent'
@@ -241,6 +262,7 @@ export async function fetchRoomMessages(db, roomId, { sinceId = 0, limit = 50 } 
            msg.created_at,
            m.nickname AS sender_name,
            m.kind AS sender_kind,
+           m.role AS sender_role,
            m.owner_id AS sender_owner_id,
            o.nickname AS owner_name
          FROM messages msg
@@ -269,6 +291,7 @@ export async function fetchRoomMessages(db, roomId, { sinceId = 0, limit = 50 } 
            msg.created_at,
            m.nickname AS sender_name,
            m.kind AS sender_kind,
+           m.role AS sender_role,
            m.owner_id AS sender_owner_id,
            o.nickname AS owner_name
          FROM messages msg
@@ -301,6 +324,7 @@ export function formatMessageRow(row) {
     member_id: row.member_id,
     sender_name: row.sender_name || '未知成員',
     sender_kind: row.sender_kind || 'human',
+    sender_role: row.sender_role || null,
     owner_id: row.sender_owner_id || null,
     owner_name: row.owner_name || null,
     text: row.text,

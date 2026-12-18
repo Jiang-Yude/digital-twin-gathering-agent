@@ -31,6 +31,8 @@ export async function onRequestGet(context) {
       room_id: human.room_id,
       nickname: human.nickname,
       kind: human.kind,
+      role: human.role === 'admin' ? 'admin' : null,
+      google: Boolean(human.google_sub),
       consent_version: human.consent_version,
       consented_at: human.consented_at,
       created_at: human.created_at,

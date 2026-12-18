@@ -47,6 +47,28 @@ export async function onRequestPost(context) {
     return errorResponse('請輸入 1 到 32 字以內的房間名稱', 400, 'INVALID_ROOM_NAME');
   }
 
+  // 人數上限（桌長、小組長功能）江江 2026-12-19 說之後再做：先預設不限；功能保留，指定時須為 2–200，僅管理員可設為 null
+  let maxHumans = null;
+  if (Object.prototype.hasOwnProperty.call(body, 'max_humans') && body.max_humans !== undefined) {
+    if (body.max_humans === null) {
+      if (human.role !== 'admin') {
+        return errorResponse('只有管理員可以將房間人數上限設為不限', 403, 'ADMIN_REQUIRED');
+      }
+      maxHumans = null;
+    } else {
+      const parsed =
+        typeof body.max_humans === 'number'
+          ? body.max_humans
+          : typeof body.max_humans === 'string' && /^\d+$/.test(body.max_humans.trim())
+          ? Number(body.max_humans.trim())
+          : NaN;
+      if (!Number.isFinite(parsed) || !Number.isInteger(parsed) || parsed < 2 || parsed > 200) {
+        return errorResponse('人數上限須為 2 到 200 之間的整數', 400, 'INVALID_MAX_HUMANS');
+      }
+      maxHumans = parsed;
+    }
+  }
+
   const now = Date.now();
   const roomId = generateId('rm_');
   let inviteCode = null;
@@ -57,9 +79,9 @@ export async function onRequestPost(context) {
     try {
       await env.DB.batch([
         env.DB.prepare(
-          `INSERT INTO rooms (id, name, invite_code, created_by, ai_streak, created_at)
-           VALUES (?, ?, ?, ?, 0, ?)`
-        ).bind(roomId, name, candidate, human.id, now),
+          `INSERT INTO rooms (id, name, invite_code, created_by, max_humans, ai_streak, created_at)
+           VALUES (?, ?, ?, ?, ?, 0, ?)`
+        ).bind(roomId, name, candidate, human.id, maxHumans, now),
         env.DB.prepare(
           `INSERT OR IGNORE INTO room_members (room_id, member_id, joined_at)
            VALUES (?, ?, ?)`
@@ -81,6 +103,9 @@ export async function onRequestPost(context) {
         name,
         invite_code: inviteCode,
         created_by: human.id,
+        is_host: true,
+        max_humans: maxHumans,
+        human_count: 1,
         ai_streak: 0,
         ai_streak_limit: MAX_AI_STREAK,
         session: computeRoomSession(null, [], now),
