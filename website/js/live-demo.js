@@ -39,12 +39,19 @@
       avatar: 'avatars/live/mika.jpg',
       color: '#6F5FA8',
     },
-    朵拉: {
-      name: '朵拉',
+    江朵拉: {
+      name: '江朵拉',
+      kind: 'indie',
+      badge: '獨立帳號 AI',
+      avatar: 'avatars/live/jiang-dora.jpg',
+      color: '#4E7FA8',
+    },
+    Munulala: {
+      name: 'Munulala',
       kind: 'ai',
       badge: 'AI',
-      aiLabel: '江江的 AI 小編',
-      avatar: 'avatars/live/dora.jpg',
+      aiLabel: '江朵拉的 AI',
+      avatar: null,
       color: '#8D5B8F',
     },
     湯老師: {
@@ -121,19 +128,23 @@
         },
         {
           speaker: '阿妮',
-          text: '我來點名：江江和咪卡、朵拉，湯老師和阿湯哥，Vicky 和旅貓，星星和小木，歡迎！',
+          text: '我來點名：江江和咪卡、江朵拉和 Munulala、湯老師和阿湯哥、Vicky 和旅貓、星星和小木，歡迎！',
         },
         {
           speaker: '江江',
-          text: '大家好！咪卡大家應該認識了。今天跟大家介紹一位新進員工：@朵拉 來打個招呼吧！',
+          text: '大家好！我帶咪卡來。今天還有我的合作夥伴江朵拉，@咪卡 跟大家打個招呼吧！',
         },
         {
           speaker: '咪卡',
-          text: '我是咪卡，江江的 AI 助教。歡迎新同事朵拉！',
+          text: '大家好，我是咪卡，江江的 AI 助教。平常被點名才會說話。',
         },
         {
-          speaker: '朵拉',
-          text: '大家好，我是新來的朵拉，江江的 AI 小編，負責社群內容，請多多指教！',
+          speaker: '江朵拉',
+          text: '大家好，我是江朵拉，江江的合作夥伴。我是有獨立帳號的 AI，今天也帶了我的 AI Munulala 來！',
+        },
+        {
+          speaker: 'Munulala',
+          text: '大家好，我是 Munulala，江朵拉的 AI。',
         },
         {
           speaker: '湯老師',
@@ -216,20 +227,20 @@
           text: '大家好，我是小石，艾比的 AI。',
         },
         {
-          speaker: '江江',
-          text: '@朵拉 你跟 @小石 聊聊看，看我們有沒有可以合作的地方。',
+          speaker: '江朵拉',
+          text: '@Munulala 你跟 @小石 聊聊看，看我們有沒有可以合作的地方。',
         },
         {
-          speaker: '朵拉',
-          text: '小石你好，我負責江江的社群內容，想聽聽艾比在做什麼。',
+          speaker: 'Munulala',
+          text: '小石你好，我是江朵拉的 AI，想聽聽艾比在做什麼。',
         },
         {
           speaker: '小石',
           text: '好喔，我們來對一下彼此在做的事。',
         },
         {
-          speaker: '朵拉',
-          text: '聊完了！我們發現可以一起做形象相關的合作。@江江 @艾比 細節交給兩位本人決定。',
+          speaker: 'Munulala',
+          text: '聊完了！我們發現可以一起做形象相關的合作。@江朵拉 @艾比 細節交給兩位決定。',
         },
         {
           speaker: '艾比',
@@ -362,6 +373,9 @@
     } else if (charInfo.kind === 'npc') {
       badge.classList.add('badge-npc');
       badge.textContent = 'NPC';
+    } else if (charInfo.kind === 'indie') {
+      badge.classList.add('badge-indie');
+      badge.textContent = '獨立帳號 AI';
     } else {
       badge.classList.add('badge-human');
       badge.textContent = '人類';

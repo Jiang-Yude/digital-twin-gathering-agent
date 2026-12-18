@@ -1463,3 +1463,8 @@
   .live-page .demo-msg-card .msg-body { font-size: calc(19px * var(--live-font-scale, 1)); }
   .live-page .demo-msg-card .msg-sender { font-size: calc(17px * var(--live-font-scale, 1)); }
 }
+
+/* 獨立帳號 AI（例：江朵拉）：是 AI、自己一個帳號、可帶自己的 AI */
+.live-page .badge-indie { background: rgba(78,127,168,0.22); color: #9cc6ea; border: 1px solid #6fa3cf; }
+.demo-avatar.is-indie { width: 112px; height: 112px; border: 3px dashed #6fa3cf; }
+@media (max-width:520px){ .demo-avatar.is-indie { width:76px; height:76px; } }
