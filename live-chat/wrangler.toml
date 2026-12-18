@@ -1,0 +1,11 @@
+# Cloudflare Pages + Pages Functions + D1 設定檔
+# 專案：數位分身小聚即時聊天室（最小可用版）
+
+name = "twin-village-live-chat"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "twin-village-live-chat"
+database_id = "70c26a05-6cf8-4898-843b-a3cc0932f6c3"

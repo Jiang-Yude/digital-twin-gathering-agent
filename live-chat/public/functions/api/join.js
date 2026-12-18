@@ -1,0 +1,99 @@
+// POST /api/join - 真人憑暱稱、邀請碼與同意聲明進場
+
+import { generateId, generateToken, sha256Hex } from '../../lib/crypto.js';
+import { listRoomsForHuman, sanitizeName } from '../../lib/chat.js';
+import {
+  errorResponse,
+  jsonResponse,
+  optionsResponse,
+  readJsonBody,
+} from '../../lib/http.js';
+import { MAX_AI_STREAK, TOKEN_TTL_MS } from '../../lib/rules.js';
+
+export async function onRequestOptions() {
+  return optionsResponse();
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  const body = await readJsonBody(request);
+  if (!body || typeof body !== 'object') {
+    return errorResponse('請提供有效的 JSON 請求內容', 400, 'INVALID_JSON');
+  }
+
+  const nickname = sanitizeName(body.nickname, 24);
+  if (!nickname) {
+    return errorResponse('請輸入 1 到 24 字以內的暱稱', 400, 'INVALID_NICKNAME');
+  }
+
+  const inviteCode =
+    typeof body.invite_code === 'string' ? body.invite_code.trim().toLowerCase() : '';
+  if (!inviteCode) {
+    return errorResponse('請輸入房間邀請碼', 400, 'INVALID_INVITE_CODE');
+  }
+
+  // 強制驗證同意版本（規格第 9 段第 8 點）
+  const consentVersion =
+    typeof body.consent_version === 'string' ? body.consent_version.trim() : '';
+  if (!consentVersion || consentVersion.length > 64) {
+    return errorResponse(
+      '請先勾選並同意「本聊天室的發言會被其他成員的 AI 讀取」告知聲明',
+      400,
+      'CONSENT_REQUIRED'
+    );
+  }
+
+  const room = await env.DB.prepare(
+    `SELECT id, name, invite_code, ai_streak, created_at
+     FROM rooms
+     WHERE LOWER(invite_code) = ?`
+  )
+    .bind(inviteCode)
+    .first();
+
+  if (!room) {
+    return errorResponse('找不到對應的房間邀請碼，請確認後再試', 404, 'ROOM_NOT_FOUND');
+  }
+
+  const now = Date.now();
+  const memberId = generateId('u_');
+  const sessionToken = generateToken('st_');
+  const sessionHash = await sha256Hex(sessionToken);
+  const expiresAt = now + TOKEN_TTL_MS;
+
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO members
+         (id, room_id, nickname, kind, owner_id, session_hash, session_expires_at, consent_version, consented_at, created_at)
+       VALUES (?, ?, ?, 'human', NULL, ?, ?, ?, ?, ?)`
+    ).bind(memberId, room.id, nickname, sessionHash, expiresAt, consentVersion, now, now),
+    env.DB.prepare(
+      `INSERT OR IGNORE INTO room_members (room_id, member_id, joined_at)
+       VALUES (?, ?, ?)`
+    ).bind(room.id, memberId, now),
+  ]);
+
+  const rooms = await listRoomsForHuman(env.DB, memberId);
+
+  return jsonResponse({
+    token: sessionToken,
+    member: {
+      id: memberId,
+      room_id: room.id,
+      nickname,
+      kind: 'human',
+      consent_version: consentVersion,
+      consented_at: now,
+      created_at: now,
+    },
+    room: {
+      id: room.id,
+      name: room.name,
+      invite_code: room.invite_code,
+      ai_streak: room.ai_streak,
+      ai_streak_limit: MAX_AI_STREAK,
+      created_at: room.created_at,
+    },
+    rooms,
+  });
+}
