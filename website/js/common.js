@@ -7,9 +7,17 @@ let currentFontSize = FONT_DEFAULT;
 
 function applyFont() {
   const scale = currentFontSize / FONT_DEFAULT;
-  document.querySelectorAll('.page').forEach(el => {
-    el.style.zoom = scale;
-  });
+  const isLivePage = Boolean(document.body && document.body.classList.contains('live-page'));
+  if (isLivePage) {
+    document.documentElement.style.setProperty('--live-font-scale', String(scale));
+    document.querySelectorAll('.page').forEach(el => {
+      el.style.zoom = '';
+    });
+  } else {
+    document.querySelectorAll('.page').forEach(el => {
+      el.style.zoom = scale;
+    });
+  }
   const resetBtn = document.getElementById('font-reset');
   if (resetBtn) resetBtn.classList.toggle('active', currentFontSize === FONT_DEFAULT);
 }

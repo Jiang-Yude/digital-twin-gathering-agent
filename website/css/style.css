@@ -38,6 +38,16 @@ body {
   gap: 0;
   z-index: 100;
 }
+#nav > div:first-child {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  justify-content: safe center !important;
+}
+#nav > div:first-child::-webkit-scrollbar {
+  display: none;
+}
 #nav .nav-brand {
   color: var(--gold);
   font-size: 17px;
@@ -46,6 +56,7 @@ body {
   text-shadow: 0 0 10px rgba(212,168,67,0.3);
   margin-right: 16px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 #font-controls {
   display: flex;
@@ -54,6 +65,7 @@ body {
   margin-left: 12px;
   padding-left: 12px;
   border-left: 1px solid var(--border);
+  flex-shrink: 0;
 }
 .font-btn {
   background: transparent;
@@ -68,6 +80,7 @@ body {
   transition: all 0.2s;
   line-height: 1;
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 .font-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,168,67,0.08); }
 .font-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(212,168,67,0.1); }
@@ -84,6 +97,36 @@ body {
   transition: all 0.2s;
   text-decoration: none;
   display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 1280px) {
+  #nav .nav-btn { padding: 8px 12px; font-size: 17px; }
+}
+@media (max-width: 980px) {
+  #nav {
+    padding: 0 12px;
+  }
+  #nav > div:first-child {
+    justify-content: flex-start !important;
+  }
+  #nav .nav-brand {
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-right: 10px;
+  }
+  #nav .nav-btn {
+    padding: 6px 10px;
+    font-size: 15px;
+  }
+  #font-controls {
+    margin-left: 8px;
+    padding-left: 8px;
+  }
+  #font-controls .font-btn {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
 }
 #nav .nav-btn:hover {
   border-color: var(--borderLight);
