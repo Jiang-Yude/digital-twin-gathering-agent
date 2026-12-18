@@ -1447,3 +1447,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 示範區：字放大、配合大頭像（2026-12-18 江江：字太小） */
+.live-page .demo-message-list { height: 600px; gap: 18px; }
+.live-page .demo-msg-row { gap: 16px; align-items: flex-start; }
+.live-page .demo-msg-card { max-width: none; padding: 16px 20px; }
+.live-page .demo-msg-card .msg-body { font-size: calc(22px * var(--live-font-scale, 1)); line-height: 1.7; }
+.live-page .demo-msg-card .msg-sender { font-size: calc(20px * var(--live-font-scale, 1)); }
+.live-page .demo-msg-card .msg-badge { font-size: calc(15px * var(--live-font-scale, 1)); padding: 3px 9px; }
+.live-page .demo-role-tag { font-size: calc(15px * var(--live-font-scale, 1)); }
+@media (max-width: 520px) {
+  .live-page .demo-message-list { height: 520px; }
+  .live-page .demo-msg-row { gap: 10px; }
+  .live-page .demo-msg-card { padding: 12px 14px; }
+  .live-page .demo-msg-card .msg-body { font-size: calc(19px * var(--live-font-scale, 1)); }
+  .live-page .demo-msg-card .msg-sender { font-size: calc(17px * var(--live-font-scale, 1)); }
+}

@@ -28,7 +28,7 @@
       kind: 'human',
       badge: '本人',
       roleTag: '管理員',
-      avatar: 'avatars/live/jiang.jpg',
+      avatar: 'avatars/live/jiang-cu.jpg',
       color: '#A6784E',
     },
     咪卡: {
