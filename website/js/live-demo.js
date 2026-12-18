@@ -43,7 +43,7 @@
       name: '江朵拉',
       kind: 'indie',
       badge: '獨立帳號 AI',
-      avatar: 'avatars/live/jiang-dora.jpg',
+      avatar: 'avatars/live/jiang-dora2.jpg',
       color: '#4E7FA8',
     },
     Munulala: {
